@@ -14,7 +14,7 @@
 | Controle | Valor |
 |---|---|
 | Identificador | DOC-15-001 |
-| Versão / data | 2.0 / 17/11/2026 |
+| Versão / data | 2.0 / 01/12/2026 |
 | Autor | Equipe StarUP |
 | Responsáveis pela conferência | Marlio Ramos: documentação; João Pedro, Victor Torres e Luis Augusto: partes técnicas; professores: avaliação acadêmica conforme atribuição |
 | Aprovação formal | Não registrada para esta versão |
@@ -84,7 +84,7 @@ Mantemos os pontos de validação deste módulo no controle de pendências. A re
 | Versão | Data | Descrição |
 |---|---|---|
 | 1.0 | 29/10/2026 | Primeira edição da documentação do StarUP. |
-| 2.0 | 17/11/2026 | Revisão de consistência e incorporação dos testes locais completos. |
+| 2.0 | 01/12/2026 | Revisão de consistência e incorporação dos testes locais completos. |
 
 Voltar ao índice mestre (`../README.md`)
 
@@ -111,7 +111,7 @@ Pré-avaliação da entrega (`PRE_AVALIACAO_ACADEMICA.md`).
 
 > Atualização da edição 2.0: 255 testes backend em PostgreSQL e 30 testes frontend com adaptação de leitura CRLF/LF para Windows aprovados; 94 verificações HTTP locais aprovadas; restauração de 27 tabelas e uma imagem conferida. Site publicado, acessibilidade completa, carga/desempenho e push real não foram testados nesta rodada. A restauração cobre somente dados fictícios locais. Não há aceite formal. Resultados e limites (`../11_Qualidade_Testes_Validacao_e_Homologacao/RELATORIO_TESTES_LOCAIS_2026_11_17.md`).
 
-Equipe StarUP · Versão 2.0 · 17/11/2026 · Em revisão
+Equipe StarUP · Versão 2.0 · 01/12/2026 · Em revisão
 
 Neste módulo, apresentamos os conceitos, as regras e os procedimentos que utilizamos no StarUP. Registramos os resultados disponíveis e as verificações necessárias para concluir a entrega.
 
@@ -186,7 +186,7 @@ Equipe: João Pedro; Victor Torres; Luis Augusto; Guilherme Ramos; Marlio Ramos;
 
 Professores informados: Geraldo Gomes e Andre Silva.
 
-Versão 2.0 — Segunda edição · 17/11/2026. Atribuições acadêmicas específicas, prazo, rubrica e formatação institucional ainda precisam ser confirmados.
+Versão 2.0 — Segunda edição · 01//12/2026. Atribuições acadêmicas específicas, prazo, rubrica e formatação institucional ainda precisam ser confirmados.
 
 ##### Resumo
 
