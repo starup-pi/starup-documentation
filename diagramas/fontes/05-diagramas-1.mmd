@@ -1,0 +1,10 @@
+flowchart LR
+ C[Contratante] --> P[Publicar demanda]
+ C --> A[Aceitar ou rejeitar proposta]
+ C --> V[Confirmar entrega e avaliar]
+ S[Startup] --> E[Enviar proposta]
+ S --> X[Executar e entregar]
+ I[Investidor] --> R[Consultar vitrine e ranking público]
+ C --> R
+ S --> R
+ P --> E --> A --> X --> V

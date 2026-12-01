@@ -1,0 +1,13 @@
+requisito,objetivo,regra,componente,endpoint,dados,teste_referencia,caso_historico
+RF-001,Cadastro e login por papel,Conta válida entra; credenciais inválidas não revelam identidade,accounts/services.py,accounts,accounts,tests/test_accounts.py,CT-01; CT-06
+RF-002,Criar e editar demanda,Somente cliente autorizado escreve; limites de campos respeitados,demands/services.py,demands,demands,tests/test_marketplace.py,CT-02 (publicação; edição não isolada)
+RF-003,Enviar proposta única,Startup envia uma única proposta por demanda aberta,solutions/services.py,solutions,solutions,tests/test_marketplace.py,CT-02; CT-03
+RF-004,Aceitar proposta e rejeitar concorrentes,Uma única solução aceita mesmo com concorrência,solutions/services.py,solutions,solutions,tests/test_concurrency.py,CT-02; CT-03
+RF-005,Iniciar execução e entregar,Somente startup participante executa transições válidas,solutions/services.py,solutions,solutions,tests/test_marketplace.py,CT-02
+RF-006,Avaliar entrega e concluir,Proprietário atribui inteiro de 1 a 5 após entrega; avaliação única,reviews/services.py,reviews,reviews,tests/test_review_regressions.py,CT-02; CT-03
+RF-007,Vitrine e perfis públicos,Retornar só conteúdo permitido sem identidade de investidor,feed/selectors.py,feed,feed,tests/test_public_profiles.py,CT-PUB-01 a 09; CT-04
+RF-008,Ranking de matching,Pontuação e desempate coerentes com a fórmula,matchmaking.py,matchmaking.py,matchmaking.py,tests/test_matchmaking.py,CT-PUB-02; CT-05
+RF-009,Excluir conta,Sanitizar dados e impedir autenticação posterior,privacy/services.py,privacy,privacy,tests/test_privacy.py,CT-04
+RF-010,Tags e imagens de demandas,Até 8 tags e 4 imagens com permissões aplicadas,demands/media.py,demands,demands,tests/test_demand_media.py,Sem caso específico no PDF v1.3; mantemos evidência baseline
+RF-011,Push opcional,Consentimento obrigatório e payload genérico,notifications/services.py,notifications,notifications,tests/test_push.py,CT-09 — REPROVADO PROD; 4 testes DEV
+RF-012,Recomendações para startup,Não recomendar demandas já propostas pela startup,matchmaking.py,matchmaking.py,matchmaking.py,tests/test_matchmaking_integration.py,CT-05

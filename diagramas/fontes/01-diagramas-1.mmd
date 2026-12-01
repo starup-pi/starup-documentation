@@ -1,0 +1,8 @@
+flowchart TD
+ U["Cliente, startup ou investidor"] --> P["PWA HTML/CSS/JavaScript"]
+ P -->|"HTTP e sessão / CSRF"| D["Django e DRF"]
+ D --> B["PostgreSQL"]
+ D --> R["Redis"]
+ D --> M["Storage de imagens"]
+ D --> O["Outbox de push"]
+ O --> W["Provedor Web Push"]

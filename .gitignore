@@ -1,0 +1,15 @@
+# Dados locais e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.backup
+*.bak
+*.zip
+.venv/
+node_modules/
+__pycache__/
+.vscode/
+.DS_Store
+Thumbs.db

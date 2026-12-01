@@ -1,0 +1,11 @@
+erDiagram
+ USUARIO ||--o| CLIENT_PROFILE : possui
+ USUARIO ||--o| STARTUP_PROFILE : possui
+ USUARIO ||--o| INVESTOR_PROFILE : possui
+ CLIENT_PROFILE ||--o{ DEMAND : publica
+ CATEGORY ||--o{ DEMAND : classifica
+ DEMAND ||--o{ DEMAND_IMAGE : possui
+ DEMAND ||--o{ SOLUTION : recebe
+ STARTUP_PROFILE ||--o{ SOLUTION : envia
+ SOLUTION ||--o{ SOLUTION_STATUS_EVENT : registra
+ SOLUTION ||--o| REVIEW : recebe

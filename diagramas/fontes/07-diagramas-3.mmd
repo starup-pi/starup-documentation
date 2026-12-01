@@ -1,0 +1,9 @@
+flowchart TD
+ A([Início]) --> B[Cliente publica demanda]
+ B --> C[Startup envia proposta]
+ C --> D{Cliente aceita?}
+ D -- Não --> E[Rejeição ou aguardar outra proposta]
+ D -- Sim --> F[Startup inicia execução]
+ F --> G[Startup registra entrega]
+ G --> H[Cliente avalia de 1 a 5]
+ H --> I([Conclusão])

@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant C as Cliente
+ participant A as API Django
+ participant S as Serviço de soluções
+ participant B as PostgreSQL
+ C->>A: Aceitar proposta com sessão e CSRF
+ A->>S: Dados validados e ator identificado
+ S->>B: Bloquear demanda e solução
+ S->>S: Conferir proprietário e estado
+ S->>B: Aceitar escolhida e rejeitar pendentes
+ S->>B: Gravar histórico e confirmar transação
+ S-->>A: Resultado da ação
+ A-->>C: Resposta para atualizar interface

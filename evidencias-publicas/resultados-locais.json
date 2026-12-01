@@ -1,0 +1,27 @@
+{
+  "data": "2026-12-01",
+  "versao": "2.0",
+  "fonte": "Capturas de tela da execução no computador da equipe; logs brutos não recebidos",
+  "backend": {
+    "aprovados": 257,
+    "executados": 257
+  },
+  "frontend": {
+    "aprovados": 45,
+    "executados": 45
+  },
+  "total": {
+    "aprovados": 302,
+    "executados": 302
+  },
+  "postgresql": "17.12; conexão e testes locais confirmados",
+  "ruff": "All checks passed",
+  "black": "118 arquivos aprovados",
+  "pip_audit": "Etapa concluída sem erro; JSON final não recebido",
+  "limitacoes": [
+    "Não representa cobertura de código nem homologação global",
+    "Backup/restauração da cópia atual não comprovado",
+    "Web Push real e plataforma publicada não homologados nesta rodada",
+    "Aceite formal não registrado"
+  ]
+}

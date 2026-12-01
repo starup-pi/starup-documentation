@@ -1,0 +1,137 @@
+{
+  "id": "STARUP-PI-DOC-2.0",
+  "titulo": "StarUP — Documentação do Projeto Integrador",
+  "versao": "2.0",
+  "data": "2026-12-01",
+  "instituicao": "Faculdade Senac Pernambuco",
+  "curso": "Análise e Desenvolvimento de Sistemas",
+  "turma": "39",
+  "periodo": 5,
+  "semestre": "2026.2",
+  "idioma": "pt-BR",
+  "equipe": [
+    {
+      "nome": "João Pedro",
+      "funcao": "CTO / Líder Técnico",
+      "github": "https://github.com/santpedroj"
+    },
+    {
+      "nome": "Luís Augusto",
+      "funcao": "Desenvolvedor Backend",
+      "github": "https://github.com/luisign04"
+    },
+    {
+      "nome": "Victor Torres",
+      "funcao": "Desenvolvedor Frontend",
+      "github": "https://github.com/victorres-syst"
+    },
+    {
+      "nome": "Marlio Ramos",
+      "funcao": "Líder de Documentação",
+      "github": "https://github.com/marlioramos"
+    },
+    {
+      "nome": "Giseli Felix",
+      "funcao": "Apresentação, Apoio Geral, Figma e Documentação",
+      "github": "https://github.com/giseli25"
+    },
+    {
+      "nome": "Guilherme Ramos",
+      "funcao": "Líder de UX/UI e Desenvolvedor Backend",
+      "github": "https://github.com/GuilhermeHRL"
+    }
+  ],
+  "repositorio": "https://github.com/starup-pi/starup-documentation",
+  "modulos": [
+    {
+      "id": "00",
+      "titulo": "Governança documental",
+      "arquivo": "docs/00-governanca-documental/README.md"
+    },
+    {
+      "id": "01",
+      "titulo": "Visão e estratégia de negócio",
+      "arquivo": "docs/01-visao-estrategia-negocio/README.md"
+    },
+    {
+      "id": "02",
+      "titulo": "Gestão do projeto",
+      "arquivo": "docs/02-gestao-projeto/README.md"
+    },
+    {
+      "id": "03",
+      "titulo": "Engenharia de requisitos",
+      "arquivo": "docs/03-engenharia-requisitos/README.md"
+    },
+    {
+      "id": "04",
+      "titulo": "Processos de negócio",
+      "arquivo": "docs/04-processos-negocio/README.md"
+    },
+    {
+      "id": "05",
+      "titulo": "UX/UI e acessibilidade",
+      "arquivo": "docs/05-ux-ui-acessibilidade/README.md"
+    },
+    {
+      "id": "06",
+      "titulo": "Modelagem de software",
+      "arquivo": "docs/06-modelagem-software/README.md"
+    },
+    {
+      "id": "07",
+      "titulo": "Arquitetura de software",
+      "arquivo": "docs/07-arquitetura-software/README.md"
+    },
+    {
+      "id": "08",
+      "titulo": "Banco de dados e engenharia de dados",
+      "arquivo": "docs/08-banco-engenharia-dados/README.md"
+    },
+    {
+      "id": "09",
+      "titulo": "Frontend, backend, APIs e integrações",
+      "arquivo": "docs/09-fullstack-apis-integracoes/README.md"
+    },
+    {
+      "id": "10",
+      "titulo": "Segurança, privacidade e LGPD",
+      "arquivo": "docs/10-seguranca-privacidade-lgpd/README.md"
+    },
+    {
+      "id": "11",
+      "titulo": "Qualidade, testes, validação e homologação",
+      "arquivo": "docs/11-testes-validacao-homologacao/README.md"
+    },
+    {
+      "id": "12",
+      "titulo": "DevOps, infraestrutura e configurações",
+      "arquivo": "docs/12-devops-infraestrutura/README.md"
+    },
+    {
+      "id": "13",
+      "titulo": "Operação, suporte e manutenção",
+      "arquivo": "docs/13-operacao-manutencao/README.md"
+    },
+    {
+      "id": "14",
+      "titulo": "Gestão do produto e evolução",
+      "arquivo": "docs/14-gestao-produto-evolucao/README.md"
+    },
+    {
+      "id": "15",
+      "titulo": "Manuais, entrega e documentação acadêmica",
+      "arquivo": "docs/15-documentacao-academica/README.md"
+    },
+    {
+      "id": "16",
+      "titulo": "Equipe de desenvolvimento e GitHub",
+      "arquivo": "docs/16-equipe-github/README.md"
+    }
+  ],
+  "entregaveis_catalogados": 521,
+  "metadados_historicos": 175,
+  "diagramas_fontes": 8,
+  "estado": "Documentação preparada; homologação externa e aceite formal não comprovados",
+  "classificacao": "Entrega acadêmica destinada à revisão para publicação pública"
+}
