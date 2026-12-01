@@ -176,7 +176,7 @@ Consultar o resumo do módulo (`README.md`), o glossário (`../00_Governanca_Doc
 
 Equipe StarUP
 
-Versão 2.0 · 17/11/2026 · AGUARDANDO VALIDAÇÃO
+Versão 2.0 · 17/11/2026 · 
 
 Este glossário explica os termos usados na documentação do StarUP. Os nomes técnicos permanecem para ajudar a equipe a localizar o mesmo assunto no código.
 
