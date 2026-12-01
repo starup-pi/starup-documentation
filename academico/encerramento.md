@@ -21,7 +21,7 @@ Consolidamos o escopo da StarUP 2.0, a documentação dos 17 módulos, os modelo
 | Resultado externo | Não comprovado nesta rodada |
 | Parecer acadêmico | Não emitido pelos docentes nesta documentação |
 | Assinaturas | Não registradas; este documento não substitui decisão formal |
-| Publicação | Arquivo preparado para `starup-pi/starup-documentation`; push não efetuado |
+| Publicação | Arquivo preparado para `starup-pi/starup-documentation`; 
 
 ### Referências essenciais e organização da guarda
 
