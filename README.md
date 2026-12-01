@@ -81,4 +81,5 @@ A aprovação dos 302 testes foi observada na execução local de 01/12/2026, co
 
 ## Escopo e publicação
 
-O repositório contém documentação modular em Markdown UTF-8, tabelas estruturadas e modelos Mermaid. Os arquivos de código, PDFs originais, dados privados, logs brutos, vídeos e capturas não são republicados nesta distribuição; as referências históricas são mantidas para auditoria. O código alterado localmente não foi recebido para inspeção e não foi publicado por este pacote. Não presumimos aprovação dos docentes, conformidade certificada, nota máxima ou assinatura. O recebimento real de Web Push, reteste do ambiente publicado e aceite formal permanecem não comprovados nesta rodada.
+O repositório contém documentação modular em Markdown UTF-8, tabelas estruturadas e modelos Mermaid. Os arquivos de código, PDFs originais, dados privados, logs brutos, vídeos e capturas não são republicados nesta distribuição; as referências históricas são mantidas para auditoria. O código alterado localmente não foi recebido para inspeção e não foi publicado por este pacote.
+
