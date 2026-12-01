@@ -286,7 +286,7 @@ A versão do documento é distinta dos commits, bibliotecas e identificadores de
 > Fonte interna: `documentacao/edicao_2.0/00_Governanca_Documental/REGISTRO_ESCOPO_E_ORGANIZACAO.md`. Material de referência da documentação-base; estados e versões de execução são históricos. O quadro de resultados vigente no início deste documento prevalece.
 
 
-Equipe StarUP · Versão 2.0 · 17/11/2026
+Equipe StarUP · Versão 2.0 · 01/12/2026
 
 ##### Origem das decisões
 
