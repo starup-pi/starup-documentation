@@ -1,0 +1,13 @@
+classDiagram
+ class Conta
+ class PerfilCliente
+ class PerfilStartup
+ class Demanda
+ class Solucao
+ class Avaliacao
+ Conta "1" -- "0..1" PerfilCliente
+ Conta "1" -- "0..1" PerfilStartup
+ PerfilCliente "1" -- "0..*" Demanda
+ Demanda "1" -- "0..*" Solucao
+ PerfilStartup "1" -- "0..*" Solucao
+ Solucao "1" -- "0..1" Avaliacao

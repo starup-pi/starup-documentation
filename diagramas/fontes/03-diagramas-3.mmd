@@ -1,0 +1,11 @@
+stateDiagram-v2
+ [*] --> SUBMITTED
+ SUBMITTED --> ACCEPTED: cliente aceita
+ SUBMITTED --> REJECTED: cliente rejeita ou aceita concorrente
+ SUBMITTED --> WITHDRAWN: startup retira
+ ACCEPTED --> IN_PROGRESS: startup inicia
+ IN_PROGRESS --> DELIVERED: startup entrega
+ DELIVERED --> COMPLETED: cliente avalia
+ COMPLETED --> [*]
+ REJECTED --> [*]
+ WITHDRAWN --> [*]

@@ -1,0 +1,7 @@
+flowchart LR
+ U[Contratante / Startup / Investidor] --> W[Frontend web/PWA]
+ W --> API[API REST Django/DRF]
+ API --> PG[(PostgreSQL)]
+ API -. configuração prevista .-> CACHE[Cache / Redis]
+ API -. fila de push .-> WORKER[Comando de envio]
+ WORKER -. Web Push .-> N[Navegador]
