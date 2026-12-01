@@ -88,7 +88,7 @@ Mantemos os pontos de validação deste módulo no controle de pendências. A re
 | Versão | Data | Descrição |
 |---|---|---|
 | 1.0 | 29/10/2026 | Primeira edição da documentação do StarUP. |
-| 2.0 | 17/11/2026 | Revisão de consistência e incorporação dos testes locais completos. |
+| 2.0 | 01/12/2026 | Revisão de consistência e incorporação dos testes locais completos. |
 
 Voltar ao índice mestre (`../README.md`)
 
