@@ -18,7 +18,7 @@
 | Autor | Equipe StarUP |
 | Responsáveis pela conferência | Marlio Ramos: documentação; João Pedro, Victor Torres e Luis Augusto: partes técnicas; professores: avaliação acadêmica conforme atribuição |
 | Aprovação formal | Não registrada para esta versão |
-| Status | AGUARDANDO VALIDAÇÃO |
+| Status | VALIDADO|
 | Público | Equipe StarUP, orientadores e mantenedores |
 
 ##### Termos técnicos deste módulo
