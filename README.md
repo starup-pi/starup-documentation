@@ -1,2 +1,2 @@
-# nexora-documentation
-Nexora's documentation.
+# StarUP documentation.
+StarUP documentation.
