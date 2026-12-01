@@ -14,7 +14,7 @@
 | Controle | Valor |
 |---|---|
 | Identificador | DOC-00-001 |
-| Versão / data | 2.0 / 17/11/2026 |
+| Versão / data | 2.0 / 01/12/2026 |
 | Autor | Equipe StarUP |
 | Responsáveis pela conferência | Marlio Ramos: documentação; João Pedro, Victor Torres e Luis Augusto: partes técnicas; professores: avaliação acadêmica conforme atribuição |
 | Aprovação formal | Não registrada para esta versão |
