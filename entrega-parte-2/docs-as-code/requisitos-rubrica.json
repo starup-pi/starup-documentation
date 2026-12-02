@@ -1,0 +1,1668 @@
+{
+  "criterios": [
+    {
+      "id": "CR-01",
+      "nome": "Cadastros, autenticação e perfis",
+      "peso": 5
+    },
+    {
+      "id": "CR-02",
+      "nome": "Backend / API REST / Banco de Dados",
+      "peso": 10
+    },
+    {
+      "id": "CR-03",
+      "nome": "PWA, frontend e responsividade",
+      "peso": 10
+    },
+    {
+      "id": "CR-04",
+      "nome": "Busca, filtros e descoberta de oportunidades",
+      "peso": 5
+    },
+    {
+      "id": "CR-05",
+      "nome": "Matchmaking, interesses e conexões",
+      "peso": 25
+    },
+    {
+      "id": "CR-06",
+      "nome": "Dashboard, indicadores e relatórios",
+      "peso": 10
+    },
+    {
+      "id": "CR-07",
+      "nome": "Canvas, plano de negócio e monetização",
+      "peso": 10
+    },
+    {
+      "id": "CR-08",
+      "nome": "Governança, LGPD e controle de acesso",
+      "peso": 10
+    },
+    {
+      "id": "CR-09",
+      "nome": "Verificação, validação e testes",
+      "peso": 10
+    },
+    {
+      "id": "CR-10",
+      "nome": "Cloud, deploy e integração final",
+      "peso": 5
+    }
+  ],
+  "requisitos": [
+    {
+      "id": "RUB-01-01",
+      "criterio": "CR-01",
+      "peso_criterio": 5,
+      "requisito": "Cadastro, login, logout e autenticação de usuários",
+      "criterio_aceitacao": "Cadastrar cada papel, entrar e sair; rejeitar credenciais inválidas e sessão encerrada.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/03-engenharia-requisitos/README.md",
+      "evidencias": "CT-01, CT-06; EV-34, EV-35",
+      "limite": "Sessões locais e registro histórico; não reteste externo.",
+      "caso": "CT-RUB-01-01",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-01",
+        "CT-06",
+        "EV-34",
+        "EV-35"
+      ],
+      "api_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-018"
+      ],
+      "rule_ids": [
+        "RN-001"
+      ],
+      "vinculo_tecnico": "User e perfis"
+    },
+    {
+      "id": "RUB-01-02",
+      "criterio": "CR-01",
+      "peso_criterio": 5,
+      "requisito": "Gerenciamento de perfis de startups, investidores e administradores",
+      "criterio_aceitacao": "Consultar e editar campos permitidos por papel; administrador autorizado gerencia perfis.",
+      "status": "PARCIAL",
+      "referencia": "docs/03-engenharia-requisitos/README.md",
+      "evidencias": "CT-01, CT-04; EV-34",
+      "limite": "Papéis CLIENT, STARTUP, INVESTOR e Django Admin; gestão integral de investidores/admin não demonstrada.",
+      "caso": "CT-RUB-01-02",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-01",
+        "CT-04",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-018",
+        "API-020",
+        "API-031",
+        "API-006"
+      ],
+      "rule_ids": [
+        "RN-001"
+      ],
+      "vinculo_tecnico": "User, perfis Cliente/Startup/Investidor"
+    },
+    {
+      "id": "RUB-01-03",
+      "criterio": "CR-01",
+      "peso_criterio": 5,
+      "requisito": "Cadastro de segmentos, estágio, localização e investimento pretendido",
+      "criterio_aceitacao": "Persistir e recuperar os quatro campos em perfil de startup.",
+      "status": "PARCIAL",
+      "referencia": "docs/03-engenharia-requisitos/README.md",
+      "evidencias": "CT-01; EV-34",
+      "limite": "Categoria/perfil existem; estágio, localização e capital pretendido não demonstrados integralmente.",
+      "caso": "CT-RUB-01-03",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-01",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-005",
+        "API-020"
+      ],
+      "rule_ids": [
+        "RN-001"
+      ],
+      "vinculo_tecnico": "Category e StartupProfile; campos de investimento não comprovados"
+    },
+    {
+      "id": "RUB-01-04",
+      "criterio": "CR-01",
+      "peso_criterio": 5,
+      "requisito": "Registro de interesses, teses e faixas de investimento",
+      "criterio_aceitacao": "Investidor registra tese, interesses e faixa; valores persistem após nova sessão.",
+      "status": "NAO_COMPROVADO",
+      "referencia": "docs/03-engenharia-requisitos/README.md",
+      "evidencias": "CT-MATCH-01",
+      "limite": "Sem evidência direta dos campos de tese e faixa.",
+      "caso": "CT-RUB-01-04",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-MATCH-01"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-01-05",
+      "criterio": "CR-01",
+      "peso_criterio": 5,
+      "requisito": "Persistência e atualização das informações",
+      "criterio_aceitacao": "Salvar dados permitidos, reler após nova sessão e rejeitar alterações proibidas.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/03-engenharia-requisitos/README.md",
+      "evidencias": "CT-01, CT-03, CT-06; EV-34",
+      "limite": "Persistência PostgreSQL local; escopo de campos existentes.",
+      "caso": "CT-RUB-01-05",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-01",
+        "CT-03",
+        "CT-06",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-018",
+        "API-020",
+        "API-031",
+        "API-006",
+        "API-012"
+      ],
+      "rule_ids": [
+        "RN-001"
+      ],
+      "vinculo_tecnico": "User e perfis; Demand"
+    },
+    {
+      "id": "RUB-02-01",
+      "criterio": "CR-02",
+      "peso_criterio": 10,
+      "requisito": "API REST funcional, documentada e integrada ao frontend",
+      "criterio_aceitacao": "Executar requisições válidas pela interface e conferir status e contrato.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/09-fullstack-apis-integracoes/README.md",
+      "evidencias": "CT-06; EV-34, EV-35",
+      "limite": "Contrato baseline e suítes locais; deploy atual não retestado.",
+      "caso": "CT-RUB-02-01",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-06",
+        "EV-34",
+        "EV-35"
+      ],
+      "api_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-018",
+        "API-030",
+        "API-009",
+        "API-014",
+        "API-005",
+        "API-015",
+        "API-016",
+        "API-017"
+      ],
+      "rule_ids": [],
+      "vinculo_tecnico": "User, Demand, StartupProfile"
+    },
+    {
+      "id": "RUB-02-02",
+      "criterio": "CR-02",
+      "peso_criterio": 10,
+      "requisito": "Organização de rotas, controllers, services e demais camadas",
+      "criterio_aceitacao": "Localizar URL, view, serializer, service, selector e model pertinentes.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/09-fullstack-apis-integracoes/README.md",
+      "evidencias": "EV-34",
+      "limite": "Django usa views em vez de controllers nominais; organização documentada.",
+      "caso": "CT-RUB-02-02",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-010",
+        "API-012",
+        "API-015"
+      ],
+      "rule_ids": [],
+      "vinculo_tecnico": "Camadas views, serializers, services e selectors"
+    },
+    {
+      "id": "RUB-02-03",
+      "criterio": "CR-02",
+      "peso_criterio": 10,
+      "requisito": "Modelagem, persistência e integridade dos dados",
+      "criterio_aceitacao": "Conferir PK/FK, unicidade, avaliação válida e transações concorrentes.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/09-fullstack-apis-integracoes/README.md",
+      "evidencias": "CT-03, CT-06; EV-34",
+      "limite": "PostgreSQL local e constraints da baseline.",
+      "caso": "CT-RUB-02-03",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-03",
+        "CT-06",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-010",
+        "API-012",
+        "API-013",
+        "API-026",
+        "API-025",
+        "API-027",
+        "API-029",
+        "API-028",
+        "API-024"
+      ],
+      "rule_ids": [
+        "RN-002",
+        "RN-003",
+        "RN-004"
+      ],
+      "vinculo_tecnico": "Demand, Solution, Review e eventos"
+    },
+    {
+      "id": "RUB-02-04",
+      "criterio": "CR-02",
+      "peso_criterio": 10,
+      "requisito": "Implementação das regras de matchmaking e conexões",
+      "criterio_aceitacao": "Calcular ranking e criar conexão autorizada entre startup e investidor.",
+      "status": "PARCIAL",
+      "referencia": "docs/09-fullstack-apis-integracoes/README.md",
+      "evidencias": "CT-05, CT-MATCH-01; EV-34",
+      "limite": "Matching por demanda/tração comprovado; conexão bilateral não comprovada.",
+      "caso": "CT-RUB-02-04",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-05",
+        "CT-MATCH-01",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-015",
+        "API-016",
+        "API-017",
+        "API-026",
+        "API-029"
+      ],
+      "rule_ids": [
+        "RN-002",
+        "RN-003"
+      ],
+      "vinculo_tecnico": "Demand, Solution; match bilateral não comprovado"
+    },
+    {
+      "id": "RUB-02-05",
+      "criterio": "CR-02",
+      "peso_criterio": 10,
+      "requisito": "Tratamento de erros, autenticação e proteção das operações",
+      "criterio_aceitacao": "Rejeitar acesso anônimo, payload inválido e operação de terceiro.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/09-fullstack-apis-integracoes/README.md",
+      "evidencias": "CT-04, CT-06; EV-34",
+      "limite": "Escopo das rotas existentes; não auditoria de segurança completa.",
+      "caso": "CT-RUB-02-05",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-04",
+        "CT-06",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-018",
+        "API-019",
+        "API-008",
+        "API-010",
+        "API-012",
+        "API-013",
+        "API-026",
+        "API-025",
+        "API-027",
+        "API-029",
+        "API-028",
+        "API-024"
+      ],
+      "rule_ids": [
+        "RN-001",
+        "RN-006"
+      ],
+      "vinculo_tecnico": "Sessão, permissão, User, Demand, Solution"
+    },
+    {
+      "id": "RUB-03-01",
+      "criterio": "CR-03",
+      "peso_criterio": 10,
+      "requisito": "Aplicação web responsiva e funcional",
+      "criterio_aceitacao": "Executar fluxo principal em desktop e móvel sem perda de função.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/05-ux-ui-acessibilidade/README.md",
+      "evidencias": "CT-02, CT-07, CT-08; EV-21 a EV-29, EV-35",
+      "limite": "Histórico de dispositivos e suíte local; não reteste atual em browser real.",
+      "caso": "CT-RUB-03-01",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "EV-21",
+        "EV-22",
+        "EV-23",
+        "EV-24",
+        "EV-25",
+        "EV-26",
+        "EV-27",
+        "EV-28",
+        "EV-29",
+        "CT-02",
+        "CT-07",
+        "CT-08",
+        "EV-35"
+      ],
+      "api_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-018",
+        "API-010",
+        "API-012",
+        "API-013",
+        "API-026",
+        "API-025",
+        "API-027",
+        "API-029",
+        "API-028",
+        "API-024"
+      ],
+      "rule_ids": [],
+      "vinculo_tecnico": "Frontend e recursos de domínio"
+    },
+    {
+      "id": "RUB-03-02",
+      "criterio": "CR-03",
+      "peso_criterio": 10,
+      "requisito": "Componentização, organização e navegação entre telas",
+      "criterio_aceitacao": "Navegar pelos fluxos; reutilizar funções e elementos sem estado inconsistente.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/05-ux-ui-acessibilidade/README.md",
+      "evidencias": "CT-07; EV-35",
+      "limite": "HTML/CSS/JS puro, roteamento por hash e funções de renderização.",
+      "caso": "CT-RUB-03-02",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "CT-07",
+        "EV-35"
+      ],
+      "api_ids": [
+        "API-030",
+        "API-009",
+        "API-014",
+        "API-005",
+        "API-010",
+        "API-012"
+      ],
+      "rule_ids": [],
+      "vinculo_tecnico": "Navegação e consumo REST"
+    },
+    {
+      "id": "RUB-03-03",
+      "criterio": "CR-03",
+      "peso_criterio": 10,
+      "requisito": "Interfaces para startups, investidores e administradores",
+      "criterio_aceitacao": "Cada papel acessa sua interface; operações administrativas restritas.",
+      "status": "PARCIAL",
+      "referencia": "docs/05-ux-ui-acessibilidade/README.md",
+      "evidencias": "CT-01, CT-04; EV-18 a EV-20",
+      "limite": "Interfaces dos três papéis de negócio; Django Admin distinto de painel SaaS.",
+      "caso": "CT-RUB-03-03",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "EV-18",
+        "EV-19",
+        "EV-20",
+        "CT-01",
+        "CT-04"
+      ],
+      "api_ids": [
+        "API-018",
+        "API-020",
+        "API-031",
+        "API-006",
+        "API-015",
+        "API-016",
+        "API-017"
+      ],
+      "rule_ids": [
+        "RN-001",
+        "RN-005"
+      ],
+      "vinculo_tecnico": "Perfis; admin SaaS não comprovado"
+    },
+    {
+      "id": "RUB-03-04",
+      "criterio": "CR-03",
+      "peso_criterio": 10,
+      "requisito": "Utilização adequada de estados, hooks e boas práticas",
+      "criterio_aceitacao": "Verificar estado, atualização de telas e eventos; justificar escolhas da stack.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/05-ux-ui-acessibilidade/README.md",
+      "evidencias": "EV-35",
+      "limite": "Estado JS em memória; hooks de React não se aplicam ao frontend vanilla.",
+      "caso": "CT-RUB-03-04",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "EV-35"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Estado em memória do JavaScript; hooks React não se aplicam"
+    },
+    {
+      "id": "RUB-03-05",
+      "criterio": "CR-03",
+      "peso_criterio": 10,
+      "requisito": "Consumo de APIs REST e integração com o backend",
+      "criterio_aceitacao": "Chamar API, tratar JSON/erros e refletir estado no frontend.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/05-ux-ui-acessibilidade/README.md",
+      "evidencias": "CT-06; EV-34, EV-35",
+      "limite": "Integração documentada e casos locais; mocks do frontend não são E2E.",
+      "caso": "CT-RUB-03-05",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "CT-06",
+        "EV-34",
+        "EV-35"
+      ],
+      "api_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-018",
+        "API-030",
+        "API-009",
+        "API-014",
+        "API-005",
+        "API-015",
+        "API-016",
+        "API-017",
+        "API-010",
+        "API-012",
+        "API-013",
+        "API-026",
+        "API-025",
+        "API-027",
+        "API-029",
+        "API-028",
+        "API-024"
+      ],
+      "rule_ids": [],
+      "vinculo_tecnico": "Integração API/UI"
+    },
+    {
+      "id": "RUB-03-06",
+      "criterio": "CR-03",
+      "peso_criterio": 10,
+      "requisito": "Feedback visual, acessibilidade e facilidade de utilização",
+      "criterio_aceitacao": "Verificar mensagens, teclado, contraste, foco e leitor de tela com tarefas.",
+      "status": "PARCIAL",
+      "referencia": "docs/05-ux-ui-acessibilidade/README.md",
+      "evidencias": "CT-07; EV-07, EV-33",
+      "limite": "Evidência histórica parcial; auditoria WCAG e usuários não comprovados.",
+      "caso": "CT-RUB-03-06",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "CT-07",
+        "EV-07",
+        "EV-33"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Componentes UI e acessibilidade"
+    },
+    {
+      "id": "RUB-04-01",
+      "criterio": "CR-04",
+      "peso_criterio": 5,
+      "requisito": "Busca de startups e investidores cadastrados",
+      "criterio_aceitacao": "Buscar ambos os perfis com autorização e respeitar privacidade.",
+      "status": "PARCIAL",
+      "referencia": "docs/09-fullstack-apis-integracoes/README.md",
+      "evidencias": "CT-PUB-01 a 09; EV-03, EV-04, EV-18",
+      "limite": "Busca/vitrine de startups; descoberta de investidores não demonstrada e deve respeitar privacidade.",
+      "caso": "CT-RUB-04-01",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "CT-PUB-01",
+        "EV-03",
+        "EV-04",
+        "EV-18"
+      ],
+      "api_ids": [
+        "API-030",
+        "API-009",
+        "API-014",
+        "API-005",
+        "API-031"
+      ],
+      "rule_ids": [
+        "RN-005",
+        "RN-006"
+      ],
+      "vinculo_tecnico": "StartupProfile; busca de investidor não demonstrada"
+    },
+    {
+      "id": "RUB-04-02",
+      "criterio": "CR-04",
+      "peso_criterio": 5,
+      "requisito": "Filtros por segmento, localização, estágio e faixa de investimento",
+      "criterio_aceitacao": "Combinar quatro filtros e verificar resultados persistidos, inclusive vazios.",
+      "status": "PARCIAL",
+      "referencia": "docs/09-fullstack-apis-integracoes/README.md",
+      "evidencias": "CT-05; EV-05, EV-11, EV-22",
+      "limite": "Categoria e filtros existentes; quatro dimensões completas não comprovadas.",
+      "caso": "CT-RUB-04-02",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "CT-05",
+        "EV-05",
+        "EV-11",
+        "EV-22"
+      ],
+      "api_ids": [
+        "API-030",
+        "API-009",
+        "API-014",
+        "API-005",
+        "API-015",
+        "API-016",
+        "API-017"
+      ],
+      "rule_ids": [],
+      "vinculo_tecnico": "Category, Demand; filtros de investimento não demonstrados"
+    },
+    {
+      "id": "RUB-04-03",
+      "criterio": "CR-04",
+      "peso_criterio": 5,
+      "requisito": "Consulta e visualização de oportunidades",
+      "criterio_aceitacao": "Abrir lista e detalhes permitidos; ocultar registros privados.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/09-fullstack-apis-integracoes/README.md",
+      "evidencias": "CT-04, CT-05; EV-01, EV-06, EV-18 a EV-20",
+      "limite": "Vitrine, demandas e recomendações históricas.",
+      "caso": "CT-RUB-04-03",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "EV-18",
+        "EV-19",
+        "EV-20",
+        "CT-04",
+        "CT-05",
+        "EV-01",
+        "EV-06"
+      ],
+      "api_ids": [
+        "API-030",
+        "API-009",
+        "API-014",
+        "API-005",
+        "API-011",
+        "API-031"
+      ],
+      "rule_ids": [
+        "RN-006"
+      ],
+      "vinculo_tecnico": "Demand, FeedPost, StartupProfile"
+    },
+    {
+      "id": "RUB-04-04",
+      "criterio": "CR-04",
+      "peso_criterio": 5,
+      "requisito": "Integração das buscas com informações persistidas",
+      "criterio_aceitacao": "Criar/alterar oportunidade e conferir atualização após consulta ao banco/API.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/09-fullstack-apis-integracoes/README.md",
+      "evidencias": "CT-02, CT-05; EV-34",
+      "limite": "Escopo das buscas existentes e PostgreSQL local.",
+      "caso": "CT-RUB-04-04",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "CT-02",
+        "CT-05",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-030",
+        "API-009",
+        "API-014",
+        "API-005",
+        "API-010",
+        "API-012"
+      ],
+      "rule_ids": [
+        "RN-007"
+      ],
+      "vinculo_tecnico": "Demand, Category"
+    },
+    {
+      "id": "RUB-05-01",
+      "criterio": "CR-05",
+      "peso_criterio": 25,
+      "requisito": "Compatibilidade: segmento, estágio, valor pretendido, tese e interesses dos investidores",
+      "criterio_aceitacao": "Comparar perfis controlados variando cada um dos cinco fatores.",
+      "status": "PARCIAL",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-05, CT-MATCH-01; EV-11, EV-34",
+      "limite": "Categoria e histórico na baseline; demais fatores de investimento não demonstrados.",
+      "caso": "CT-RUB-05-01",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-05",
+        "CT-MATCH-01",
+        "EV-11",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-015",
+        "API-016",
+        "API-017"
+      ],
+      "rule_ids": [],
+      "vinculo_tecnico": "Demand, StartupProfile, Review; tese/capital/estágio não comprovados"
+    },
+    {
+      "id": "RUB-05-02",
+      "criterio": "CR-05",
+      "peso_criterio": 25,
+      "requisito": "Score: cálculo ou classificação da compatibilidade entre perfis",
+      "criterio_aceitacao": "Calcular score esperado para entradas controladas e comparar com API.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-05; EV-02, EV-11, EV-19, EV-34",
+      "limite": "Score por demanda/tração da baseline, não probabilidade de investimento.",
+      "caso": "CT-RUB-05-02",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-05",
+        "EV-02",
+        "EV-11",
+        "EV-19",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-015",
+        "API-016",
+        "API-017"
+      ],
+      "rule_ids": [],
+      "vinculo_tecnico": "Demand, StartupProfile, Review, Solution"
+    },
+    {
+      "id": "RUB-05-03",
+      "criterio": "CR-05",
+      "peso_criterio": 25,
+      "requisito": "Ranking: recomendação de oportunidades ordenadas por compatibilidade",
+      "criterio_aceitacao": "Verificar ordem decrescente, desempate e exclusão de demandas já propostas.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-05; EV-11, EV-19, EV-34",
+      "limite": "Ranking e recomendações da baseline; ML não avaliado especificamente.",
+      "caso": "CT-RUB-05-03",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-05",
+        "EV-11",
+        "EV-19",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-015",
+        "API-016",
+        "API-017"
+      ],
+      "rule_ids": [
+        "RN-002"
+      ],
+      "vinculo_tecnico": "Demand, StartupProfile, Solution"
+    },
+    {
+      "id": "RUB-05-04",
+      "criterio": "CR-05",
+      "peso_criterio": 25,
+      "requisito": "Interesse: manifestação de interesse entre startups e investidores",
+      "criterio_aceitacao": "Registrar interesse autorizado, persistir e impedir duplicidade indevida.",
+      "status": "NAO_COMPROVADO",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-MATCH-01",
+      "limite": "Proposta a contratante não equivale a interesse de investidor.",
+      "caso": "CT-RUB-05-04",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-MATCH-01"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-05-05",
+      "criterio": "CR-05",
+      "peso_criterio": 25,
+      "requisito": "Conexões: criação e gerenciamento de matches",
+      "criterio_aceitacao": "Gerar match bilateral conforme regra de consentimento; impedir conexão indevida.",
+      "status": "NAO_COMPROVADO",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-MATCH-01",
+      "limite": "Não há comprovação de match bilateral de investimento.",
+      "caso": "CT-RUB-05-05",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-MATCH-01"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-05-06",
+      "criterio": "CR-05",
+      "peso_criterio": 25,
+      "requisito": "Acompanhamento: consulta de interesses e conexões realizadas",
+      "criterio_aceitacao": "Consultar histórico e estados de interesses e conexões de cada parte.",
+      "status": "NAO_COMPROVADO",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-MATCH-01",
+      "limite": "Histórico de proposta não equivale a histórico investidor–startup.",
+      "caso": "CT-RUB-05-06",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-MATCH-01"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-05-07",
+      "criterio": "CR-05",
+      "peso_criterio": 25,
+      "requisito": "Integração: funcionamento entre frontend, backend e banco de dados",
+      "criterio_aceitacao": "Executar fluxo de recomendação e conexão e conferir persistência nos três níveis.",
+      "status": "PARCIAL",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-02, CT-05, CT-MATCH-01; EV-34, EV-35",
+      "limite": "Integração do fluxo de demanda; conexão com investidores não comprovada.",
+      "caso": "CT-RUB-05-07",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-02",
+        "CT-05",
+        "CT-MATCH-01",
+        "EV-34",
+        "EV-35"
+      ],
+      "api_ids": [
+        "API-015",
+        "API-016",
+        "API-017",
+        "API-010",
+        "API-012",
+        "API-013",
+        "API-026",
+        "API-025",
+        "API-027",
+        "API-029",
+        "API-028",
+        "API-024"
+      ],
+      "rule_ids": [
+        "RN-002",
+        "RN-003",
+        "RN-004"
+      ],
+      "vinculo_tecnico": "Demand, Solution, Review; conexão bilateral não demonstrada"
+    },
+    {
+      "id": "RUB-05-08",
+      "criterio": "CR-05",
+      "peso_criterio": 25,
+      "requisito": "Validação: demonstração da coerência das recomendações geradas",
+      "criterio_aceitacao": "Comparar entradas conhecidas, resultados esperados, empates e casos extremos.",
+      "status": "PARCIAL",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-05, CT-ML-01; EV-34",
+      "limite": "Regras testadas; coerência do ML e critérios de investimento requerem teste.",
+      "caso": "CT-RUB-05-08",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-05",
+        "CT-ML-01",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-015",
+        "API-016",
+        "API-017"
+      ],
+      "rule_ids": [],
+      "vinculo_tecnico": "Entradas e resultados da fórmula baseline; modelo ML específico não auditado"
+    },
+    {
+      "id": "RUB-06-01",
+      "criterio": "CR-06",
+      "peso_criterio": 10,
+      "requisito": "Dashboard com informações relevantes para cada perfil",
+      "criterio_aceitacao": "Acessar painel de cada perfil com indicadores autorizados.",
+      "status": "PARCIAL",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-01, CT-04; EV-18, EV-19",
+      "limite": "Telas e vitrine por perfil; dashboard completo não comprovado.",
+      "caso": "CT-RUB-06-01",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "CT-01",
+        "CT-04",
+        "EV-18",
+        "EV-19"
+      ],
+      "api_ids": [
+        "API-018",
+        "API-020",
+        "API-031",
+        "API-006",
+        "API-015",
+        "API-016",
+        "API-017"
+      ],
+      "rule_ids": [],
+      "vinculo_tecnico": "Telas e vitrine por perfil; não dashboard integral"
+    },
+    {
+      "id": "RUB-06-02",
+      "criterio": "CR-06",
+      "peso_criterio": 10,
+      "requisito": "Indicadores de startups e investidores cadastrados",
+      "criterio_aceitacao": "Conferir contagens de ambos os perfis com consulta controlada ao banco.",
+      "status": "NAO_COMPROVADO",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-DASH-01",
+      "limite": "KPIs definidos; painel com ambas as contagens não comprovado.",
+      "caso": "CT-RUB-06-02",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "CT-DASH-01"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-06-03",
+      "criterio": "CR-06",
+      "peso_criterio": 10,
+      "requisito": "Quantidade de interesses, matches e conexões realizadas",
+      "criterio_aceitacao": "Conferir contadores com registros de interesse e conexão reais de teste.",
+      "status": "NAO_COMPROVADO",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-DASH-01, CT-MATCH-01",
+      "limite": "Não comprovado; não usar propostas como substituto.",
+      "caso": "CT-RUB-06-03",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "CT-DASH-01",
+        "CT-MATCH-01"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-06-04",
+      "criterio": "CR-06",
+      "peso_criterio": 10,
+      "requisito": "Visualizações gráficas e filtros",
+      "criterio_aceitacao": "Filtrar período/segmento e comparar gráficos com base persistida.",
+      "status": "NAO_COMPROVADO",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-DASH-01",
+      "limite": "Não demonstrado integralmente.",
+      "caso": "CT-RUB-06-04",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "CT-DASH-01"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-06-05",
+      "criterio": "CR-06",
+      "peso_criterio": 10,
+      "requisito": "Área administrativa para acompanhamento da plataforma",
+      "criterio_aceitacao": "Administrador autorizado consulta e audita indicadores; usuário comum é bloqueado.",
+      "status": "PARCIAL",
+      "referencia": "docs/14-gestao-produto-evolucao/README.md",
+      "evidencias": "CT-04, CT-DASH-01",
+      "limite": "Django Admin identificado; painel analítico específico não comprovado.",
+      "caso": "CT-RUB-06-05",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "CT-04",
+        "CT-DASH-01"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Django Admin; não painel analítico comprovado"
+    },
+    {
+      "id": "RUB-07-01",
+      "criterio": "CR-07",
+      "peso_criterio": 10,
+      "requisito": "Business Model Canvas: versão final com os nove blocos",
+      "criterio_aceitacao": "Conferir nove blocos e versão vigente em Markdown e PDF.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/01-visao-estrategia-negocio/README.md",
+      "evidencias": "DOC-BMC",
+      "limite": "Artefato incluído; ML e pagamentos conforme equipe.",
+      "caso": "CT-RUB-07-01",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "DOC-BMC"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-07-02",
+      "criterio": "CR-07",
+      "peso_criterio": 10,
+      "requisito": "Proposta de valor: benefícios para startups e investidores",
+      "criterio_aceitacao": "Identificar benefícios dos dois públicos e do contratante.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/01-visao-estrategia-negocio/README.md",
+      "evidencias": "DOC-BMC, DOC-LEAN",
+      "limite": "Propostas documentadas; adoção ainda hipótese.",
+      "caso": "CT-RUB-07-02",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "DOC-BMC",
+        "DOC-LEAN"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-07-03",
+      "criterio": "CR-07",
+      "peso_criterio": 10,
+      "requisito": "Público-alvo: segmentos de clientes e necessidades",
+      "criterio_aceitacao": "Distinguir startup, contratante e investidor, inclusive pagador.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/01-visao-estrategia-negocio/README.md",
+      "evidencias": "DOC-LEAN, DOC-BMC",
+      "limite": "Segmentação documentada.",
+      "caso": "CT-RUB-07-03",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "DOC-LEAN",
+        "DOC-BMC"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-07-04",
+      "criterio": "CR-07",
+      "peso_criterio": 10,
+      "requisito": "Modelo de negócio: estratégia de operação e sustentabilidade",
+      "criterio_aceitacao": "Descrever fluxo comercial, receitas, custos e dependências.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/01-visao-estrategia-negocio/README.md",
+      "evidencias": "DOC-PLANO, DOC-MONET",
+      "limite": "Estratégia híbrida; sustentabilidade não comprovada.",
+      "caso": "CT-RUB-07-04",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "DOC-PLANO",
+        "DOC-MONET"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-07-05",
+      "criterio": "CR-07",
+      "peso_criterio": 10,
+      "requisito": "Monetização: definição de planos, assinaturas ou outras receitas",
+      "criterio_aceitacao": "Conferir preços, condições, comissões e repasses; não confundir aporte com equity.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/01-visao-estrategia-negocio/README.md",
+      "evidencias": "DOC-MONET, DOC-CANVAS-MONET",
+      "limite": "Modelo definido; transações não homologadas.",
+      "caso": "CT-RUB-07-05",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "DOC-MONET",
+        "DOC-CANVAS-MONET"
+      ],
+      "api_ids": [],
+      "rule_ids": [
+        "RN-COM-01",
+        "RN-COM-02",
+        "RN-COM-03",
+        "RN-COM-04",
+        "RN-COM-05"
+      ],
+      "vinculo_tecnico": "Receitas/repasse definidos; sem endpoints financeiros no contrato"
+    },
+    {
+      "id": "RUB-07-06",
+      "criterio": "CR-07",
+      "peso_criterio": 10,
+      "requisito": "Custos: identificação das despesas e fontes de receita",
+      "criterio_aceitacao": "Conferir custos e receitas separando repasses e comissões.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/01-visao-estrategia-negocio/README.md",
+      "evidencias": "DOC-PLANO, DOC-MONET",
+      "limite": "R$ 1.050/mês estimados; não despesa realizada.",
+      "caso": "CT-RUB-07-06",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "DOC-PLANO",
+        "DOC-MONET"
+      ],
+      "api_ids": [],
+      "rule_ids": [
+        "RN-COM-02",
+        "RN-COM-03"
+      ],
+      "vinculo_tecnico": "Comissões e custos projetados"
+    },
+    {
+      "id": "RUB-07-07",
+      "criterio": "CR-07",
+      "peso_criterio": 10,
+      "requisito": "Mercado: concorrentes e diferenciais competitivos",
+      "criterio_aceitacao": "Apresentar comparação competitiva e dimensionamento coerente.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/01-visao-estrategia-negocio/README.md",
+      "evidencias": "DOC-PLANO, DOC-TAM",
+      "limite": "TAM/SAM/SOM corrigidos; premissas explicitadas.",
+      "caso": "CT-RUB-07-07",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "DOC-PLANO",
+        "DOC-TAM"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-07-08",
+      "criterio": "CR-07",
+      "peso_criterio": 10,
+      "requisito": "Go-to-Market: estratégia de lançamento e aquisição de usuários",
+      "criterio_aceitacao": "Definir canais, metas, orçamento, fases e KPIs.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/01-visao-estrategia-negocio/README.md",
+      "evidencias": "DOC-GTM",
+      "limite": "Estratégia documentada; não campanha realizada.",
+      "caso": "CT-RUB-07-08",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "DOC-GTM"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-07-09",
+      "criterio": "CR-07",
+      "peso_criterio": 10,
+      "requisito": "Viabilidade: justificativa do potencial de adoção do produto",
+      "criterio_aceitacao": "Demonstrar proposta, hipóteses e cenários; evidenciar risco financeiro.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/01-visao-estrategia-negocio/README.md",
+      "evidencias": "DOC-PLANO, DOC-TAM, DOC-GTM",
+      "limite": "Justificativa documentada; SOM inicial não cobre custos.",
+      "caso": "CT-RUB-07-09",
+      "prioridade": "MEDIA",
+      "referencias_ids": [
+        "DOC-PLANO",
+        "DOC-TAM",
+        "DOC-GTM"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-08-01",
+      "criterio": "CR-08",
+      "peso_criterio": 10,
+      "requisito": "Autenticação, autorização e controle de permissões",
+      "criterio_aceitacao": "Rejeitar acesso anônimo, de outro papel ou sem titularidade.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/10-seguranca-privacidade-lgpd/README.md",
+      "evidencias": "CT-01, CT-04, CT-06; EV-34",
+      "limite": "Controles e testes locais das rotas existentes.",
+      "caso": "CT-RUB-08-01",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-01",
+        "CT-04",
+        "CT-06",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-018",
+        "API-019",
+        "API-008",
+        "API-010",
+        "API-012",
+        "API-013",
+        "API-026",
+        "API-025",
+        "API-027",
+        "API-029",
+        "API-028",
+        "API-024"
+      ],
+      "rule_ids": [
+        "RN-001",
+        "RN-005",
+        "RN-006"
+      ],
+      "vinculo_tecnico": "User e permissões por papel/titularidade"
+    },
+    {
+      "id": "RUB-08-02",
+      "criterio": "CR-08",
+      "peso_criterio": 10,
+      "requisito": "Proteção de APIs e informações sensíveis",
+      "criterio_aceitacao": "Validar sessão, CSRF, visibilidade e rejeição de requisições indevidas.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/10-seguranca-privacidade-lgpd/README.md",
+      "evidencias": "CT-04, CT-06; EV-34",
+      "limite": "Controles de baseline; não pentest integral.",
+      "caso": "CT-RUB-08-02",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-04",
+        "CT-06",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-018",
+        "API-019",
+        "API-008"
+      ],
+      "rule_ids": [
+        "RN-006"
+      ],
+      "vinculo_tecnico": "Sessão, CSRF e proteção de mídia"
+    },
+    {
+      "id": "RUB-08-03",
+      "criterio": "CR-08",
+      "peso_criterio": 10,
+      "requisito": "Gestão de consentimento e políticas de utilização",
+      "criterio_aceitacao": "Registrar aceite versionado e verificar política e consentimento de notificações.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/10-seguranca-privacidade-lgpd/README.md",
+      "evidencias": "CT-04, CT-09; EV-09, EV-30, EV-31",
+      "limite": "Consentimento documentado; validade jurídica não avaliada.",
+      "caso": "CT-RUB-08-03",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-04",
+        "CT-09",
+        "EV-09",
+        "EV-30",
+        "EV-31"
+      ],
+      "api_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-018",
+        "API-021",
+        "API-022",
+        "API-023"
+      ],
+      "rule_ids": [],
+      "vinculo_tecnico": "Consentimento, inscrição Push e versão da política"
+    },
+    {
+      "id": "RUB-08-04",
+      "criterio": "CR-08",
+      "peso_criterio": 10,
+      "requisito": "Tratamento dos dados conforme requisitos aplicáveis da LGPD",
+      "criterio_aceitacao": "Mapear finalidade, base legal, direitos, retenção, exclusão e operadores.",
+      "status": "PARCIAL",
+      "referencia": "docs/10-seguranca-privacidade-lgpd/README.md",
+      "evidencias": "CT-04; EV-32; DOC-LGPD",
+      "limite": "Exclusão e políticas; bases legais/retencão e conformidade formal exigem revisão.",
+      "caso": "CT-RUB-08-04",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-04",
+        "EV-32",
+        "DOC-LGPD"
+      ],
+      "api_ids": [
+        "API-019",
+        "API-018",
+        "API-008"
+      ],
+      "rule_ids": [
+        "RN-006"
+      ],
+      "vinculo_tecnico": "User, exclusão e sanitização"
+    },
+    {
+      "id": "RUB-08-05",
+      "criterio": "CR-08",
+      "peso_criterio": 10,
+      "requisito": "Registro de ações relevantes para auditoria",
+      "criterio_aceitacao": "Verificar eventos de transição, autoria e trilha de ações administrativas.",
+      "status": "PARCIAL",
+      "referencia": "docs/10-seguranca-privacidade-lgpd/README.md",
+      "evidencias": "CT-02, CT-03; EV-34",
+      "limite": "Histórico de estado existente; auditoria completa não comprovada.",
+      "caso": "CT-RUB-08-05",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-02",
+        "CT-03",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-028",
+        "API-029"
+      ],
+      "rule_ids": [
+        "RN-003",
+        "RN-004"
+      ],
+      "vinculo_tecnico": "Eventos de status; auditoria integral não comprovada"
+    },
+    {
+      "id": "RUB-08-06",
+      "criterio": "CR-08",
+      "peso_criterio": 10,
+      "requisito": "Documentação das políticas de segurança e privacidade",
+      "criterio_aceitacao": "Localizar políticas, responsabilidades e procedimentos de incidentes.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/10-seguranca-privacidade-lgpd/README.md",
+      "evidencias": "DOC-LGPD; EV-09",
+      "limite": "Documentação publicada; não certificação de conformidade.",
+      "caso": "CT-RUB-08-06",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "DOC-LGPD",
+        "EV-09"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-09-01",
+      "criterio": "CR-09",
+      "peso_criterio": 10,
+      "requisito": "Plano de testes com cenários e resultados esperados",
+      "criterio_aceitacao": "Cada requisito possui cenário, condição, resultado esperado e responsável sugerido.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/11-testes-validacao-homologacao/README.md",
+      "evidencias": "DOC-VV; CT-RUB",
+      "limite": "Plano e matriz agora incluídos; não execução dos novos casos.",
+      "caso": "CT-RUB-09-01",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "DOC-VV",
+        "CT-RUB"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-09-02",
+      "criterio": "CR-09",
+      "peso_criterio": 10,
+      "requisito": "Testes das principais APIs e regras de negócio",
+      "criterio_aceitacao": "Executar suítes e conferir falhas e resultados das regras centrais.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/11-testes-validacao-homologacao/README.md",
+      "evidencias": "CT-02, CT-03, CT-05, CT-06; EV-34",
+      "limite": "257 backend aprovados em 01/12.",
+      "caso": "CT-RUB-09-02",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-02",
+        "CT-03",
+        "CT-05",
+        "CT-06",
+        "EV-34"
+      ],
+      "api_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-018",
+        "API-010",
+        "API-012",
+        "API-013",
+        "API-026",
+        "API-025",
+        "API-027",
+        "API-029",
+        "API-028",
+        "API-024",
+        "API-015",
+        "API-016",
+        "API-017"
+      ],
+      "rule_ids": [
+        "RN-002",
+        "RN-003",
+        "RN-004"
+      ],
+      "vinculo_tecnico": "Regras e API de referência"
+    },
+    {
+      "id": "RUB-09-03",
+      "criterio": "CR-09",
+      "peso_criterio": 10,
+      "requisito": "Testes automatizados de backend e/ou frontend",
+      "criterio_aceitacao": "Conferir relatório e capturas com contagem e zero falhas.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/11-testes-validacao-homologacao/README.md",
+      "evidencias": "CT-AUTO-01, CT-AUTO-02; EV-34, EV-35",
+      "limite": "302/302 locais; não cobertura de código.",
+      "caso": "CT-RUB-09-03",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-AUTO-01",
+        "CT-AUTO-02",
+        "EV-34",
+        "EV-35"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-09-04",
+      "criterio": "CR-09",
+      "peso_criterio": 10,
+      "requisito": "Validação dos fluxos de cadastro, busca, matchmaking e conexão",
+      "criterio_aceitacao": "Executar jornada integral da rubrica em ambiente autorizado.",
+      "status": "PARCIAL",
+      "referencia": "docs/11-testes-validacao-homologacao/README.md",
+      "evidencias": "CT-01, CT-05, CT-MATCH-01; EV-34, EV-35",
+      "limite": "Fluxo demanda/proposta; conexão bilateral não comprovada.",
+      "caso": "CT-RUB-09-04",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-01",
+        "CT-05",
+        "CT-MATCH-01",
+        "EV-34",
+        "EV-35"
+      ],
+      "api_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-018",
+        "API-030",
+        "API-009",
+        "API-014",
+        "API-005",
+        "API-015",
+        "API-016",
+        "API-017",
+        "API-010",
+        "API-012",
+        "API-013",
+        "API-026",
+        "API-025",
+        "API-027",
+        "API-029",
+        "API-028",
+        "API-024"
+      ],
+      "rule_ids": [
+        "RN-002",
+        "RN-003"
+      ],
+      "vinculo_tecnico": "Fluxo de demanda; conexão bilateral não comprovada"
+    },
+    {
+      "id": "RUB-09-05",
+      "criterio": "CR-09",
+      "peso_criterio": 10,
+      "requisito": "Testes com usuários reais ou beta testers",
+      "criterio_aceitacao": "Registrar consentimento, tarefas, observações e feedback anônimo de participantes.",
+      "status": "NAO_COMPROVADO",
+      "referencia": "docs/11-testes-validacao-homologacao/README.md",
+      "evidencias": "CT-BETA-01",
+      "limite": "Entrevistas relatadas não equivalem a testes com usuários; evidência insuficiente.",
+      "caso": "CT-RUB-09-05",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-BETA-01"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-09-06",
+      "criterio": "CR-09",
+      "peso_criterio": 10,
+      "requisito": "Avaliação de usabilidade e aderência às necessidades dos usuários",
+      "criterio_aceitacao": "Medir conclusão de tarefa, dificuldade, erros e satisfação.",
+      "status": "PARCIAL",
+      "referencia": "docs/11-testes-validacao-homologacao/README.md",
+      "evidencias": "CT-07, CT-BETA-01; EV-33",
+      "limite": "Verificações exploratórias; avaliação com usuários não comprovada.",
+      "caso": "CT-RUB-09-06",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-07",
+        "CT-BETA-01",
+        "EV-33"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-09-07",
+      "criterio": "CR-09",
+      "peso_criterio": 10,
+      "requisito": "Registro de falhas, correções e evidências da validação",
+      "criterio_aceitacao": "Identificar defeito, correção, reteste e evidência, preservando histórico.",
+      "status": "ATENDIDO_DOCUMENTAL",
+      "referencia": "docs/11-testes-validacao-homologacao/README.md",
+      "evidencias": "DOC-VV; EV-34, EV-35",
+      "limite": "Web Push histórico, falhas locais corrigidas e índice de 37 registros.",
+      "caso": "CT-RUB-09-07",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "DOC-VV",
+        "EV-34",
+        "EV-35"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-10-01",
+      "criterio": "CR-10",
+      "peso_criterio": 5,
+      "requisito": "Frontend, backend e banco de dados publicados em nuvem",
+      "criterio_aceitacao": "Confirmar frontend e API ativos e conexão com banco de produção autorizado.",
+      "status": "PARCIAL",
+      "referencia": "docs/12-devops-infraestrutura/README.md",
+      "evidencias": "CT-CLOUD-01",
+      "limite": "Vercel/Render informados; banco implantado e versão atual não verificados.",
+      "caso": "CT-RUB-10-01",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-CLOUD-01"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-10-02",
+      "criterio": "CR-10",
+      "peso_criterio": 5,
+      "requisito": "Integração funcional de ponta a ponta",
+      "criterio_aceitacao": "Percorrer UI → API → banco → UI no deploy atual e registrar IDs sanitizados.",
+      "status": "PARCIAL",
+      "referencia": "docs/12-devops-infraestrutura/README.md",
+      "evidencias": "CT-02, CT-CLOUD-01; EV-10 a EV-17",
+      "limite": "Fluxo histórico e regressão local; reteste de produção necessário.",
+      "caso": "CT-RUB-10-02",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "EV-10",
+        "EV-11",
+        "EV-12",
+        "EV-13",
+        "EV-14",
+        "EV-15",
+        "EV-16",
+        "EV-17",
+        "CT-02",
+        "CT-CLOUD-01"
+      ],
+      "api_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-004",
+        "API-018",
+        "API-010",
+        "API-012",
+        "API-013",
+        "API-026",
+        "API-025",
+        "API-027",
+        "API-029",
+        "API-028",
+        "API-024",
+        "API-015",
+        "API-016",
+        "API-017"
+      ],
+      "rule_ids": [
+        "RN-002",
+        "RN-003",
+        "RN-004"
+      ],
+      "vinculo_tecnico": "Integração local/histórica; reteste PROD necessário"
+    },
+    {
+      "id": "RUB-10-03",
+      "criterio": "CR-10",
+      "peso_criterio": 5,
+      "requisito": "Aplicação disponível para demonstração",
+      "criterio_aceitacao": "Abrir URL e realizar roteiro em versão publicada, sem erros bloqueadores.",
+      "status": "PARCIAL",
+      "referencia": "docs/12-devops-infraestrutura/README.md",
+      "evidencias": "CT-CLOUD-01",
+      "limite": "URL informada; disponibilidade atual não retestada.",
+      "caso": "CT-RUB-10-03",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "CT-CLOUD-01"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-10-04",
+      "criterio": "CR-10",
+      "peso_criterio": 5,
+      "requisito": "Repositórios Git atualizados e README documentado",
+      "criterio_aceitacao": "Verificar README, branches, commits do frontend/backend e documentação.",
+      "status": "PARCIAL",
+      "referencia": "docs/12-devops-infraestrutura/README.md",
+      "evidencias": "EV-36, EV-37",
+      "limite": "PR documental anterior integrado; commits locais de código/deploy não confirmados.",
+      "caso": "CT-RUB-10-04",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "EV-36",
+        "EV-37"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    },
+    {
+      "id": "RUB-10-05",
+      "criterio": "CR-10",
+      "peso_criterio": 5,
+      "requisito": "Demonstração funcional, organização e respeito ao tempo de apresentação",
+      "criterio_aceitacao": "Executar roteiro cronometrado e registrar demonstração da versão final.",
+      "status": "PARCIAL",
+      "referencia": "docs/12-devops-infraestrutura/README.md",
+      "evidencias": "DOC-DEMO",
+      "limite": "Slides e roteiro disponíveis; apresentação final não comprovada.",
+      "caso": "CT-RUB-10-05",
+      "prioridade": "ALTA",
+      "referencias_ids": [
+        "DOC-DEMO"
+      ],
+      "api_ids": [],
+      "rule_ids": [],
+      "vinculo_tecnico": "Sem operação/entidade específica comprovada, ou requisito documental/organizacional."
+    }
+  ]
+}

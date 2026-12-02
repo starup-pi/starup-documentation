@@ -1,4 +1,37 @@
+---
+document_id: "DOC-PI-05-STARUP-66E0F5D90FF5"
+title: "8. Encerramento, termo de aceite e referências"
+version: "2.0.0"
+status: "Em revisão"
+created_at: "2026-12-02"
+updated_at: "2026-12-02"
+authors:
+  - name: "João Pedro"
+    role: "CTO / Líder Técnico"
+  - name: "Luís Augusto"
+    role: "Desenvolvedor Backend"
+  - name: "Victor Torres"
+    role: "Desenvolvedor Frontend"
+  - name: "Marlio Ramos"
+    role: "Líder de Documentação"
+  - name: "Guilherme Ramos"
+    role: "Líder de UX/UI e Desenvolvedor Backend"
+  - name: "Giseli Felix"
+    role: "Apresentação, Apoio Geral, Figma e Documentação"
+domain: "Matchmaking e validação comercial de startups"
+tech_stack: ["HTML", "CSS", "JavaScript", "PWA", "Python", "Django", "Django REST Framework", "PostgreSQL", "Redis (conforme configuração)", "Git", "GitHub", "pytest", "Node.js", "Vercel", "Render", "Matchmaking por regras", "Simulação de contratação"]
+compliance_standards: ["IEEE 830", "ISO/IEC 25010", "RESTful OpenAPI 3.0"]
+project_id: "PI-05-STARUP"
+product_version: "2.0"
+document_type: "HISTORICO_CONSOLIDADO"
+source_scope: "Consolidação documental; evidências e limites no conteúdo"
+---
+
 # 8. Encerramento, termo de aceite e referências
+
+<!-- STARUP-PARTE-2-2026-12-02 -->
+> **Atualização de 02/12/2026:** [Documentos de entrega atualizados](../entrega-parte-2/README.md) · [Validação complementar](../entrega-parte-2/qualidade/plano-de-validacao-complementar.md). A publicação não equivale a aceite formal.
+<!-- /STARUP-PARTE-2-2026-12-02 -->
 
 [← Índice mestre](../README.md) · [Resultados vigentes](../evidencias-publicas/README.md) · [Matriz acadêmica](avaliacao.md)
 
@@ -21,7 +54,7 @@ Consolidamos o escopo da StarUP 2.0, a documentação dos 17 módulos, os modelo
 | Resultado externo | Não comprovado nesta rodada |
 | Parecer acadêmico | Não emitido pelos docentes nesta documentação |
 | Assinaturas | Não registradas; este documento não substitui decisão formal |
-| Publicação | Arquivo preparado para `starup-pi/starup-documentation`; 
+| Publicação | Documentacao-base publicada; atualizacao integral preparada para Pull Request |
 
 ### Referências essenciais e organização da guarda
 

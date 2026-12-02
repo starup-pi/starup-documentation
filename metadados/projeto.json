@@ -2,7 +2,7 @@
   "id": "STARUP-PI-DOC-2.0",
   "titulo": "StarUP — Documentação do Projeto Integrador",
   "versao": "2.0",
-  "data": "2026-12-01",
+  "data": "2026-12-02",
   "instituicao": "Faculdade Senac Pernambuco",
   "curso": "Análise e Desenvolvimento de Sistemas",
   "turma": "39",
@@ -133,5 +133,40 @@
   "metadados_historicos": 175,
   "diagramas_fontes": 8,
   "estado": "Documentação preparada; homologação externa e aceite formal não comprovados",
-  "classificacao": "Entrega acadêmica destinada à revisão para publicação pública"
+  "classificacao": "Entrega acadêmica destinada à revisão para publicação pública",
+  "atualizacao_documental": {
+    "data": "2026-12-02",
+    "versao": "2.0",
+    "indice": "entrega-parte-2/README.md",
+    "registro_vigente": "entrega-parte-2/atualizacao-vigente.md",
+    "ultima_execucao_testes": "2026-12-01",
+    "backend_aprovados": 257,
+    "frontend_aprovados": 45,
+    "total_aprovados": 302,
+    "tam_brl_anual": 1084173.55,
+    "sam_brl_anual": 14080.18,
+    "som_brl_anual": 1422.24,
+    "ml_e_pagamentos": "Implementação informada pela equipe; homologação específica não comprovada"
+  },
+  "revisao_publicada_observada": {
+    "documentacao": {
+      "head": "26468ffbb704e8eaa751b3a26ea7ccd17455fcca",
+      "arquivos": 47
+    },
+    "backend": {
+      "head": "e2093451db2893da1ceda861584b6fdc2cd0f3b3",
+      "arquivos": 143
+    },
+    "frontend": {
+      "head": "69bcf9498230057f317dd6ae0dd93ed4d704fed5",
+      "arquivos": 14,
+      "pr": 2
+    }
+  },
+  "status_verificavel": {
+    "matchmaking": "ranking determinístico por regras",
+    "assinaturas": "simulação frontend; não realiza cobrança",
+    "ml_treinado": "não identificado no código publicado",
+    "pagamentos_reais": "não identificados no código publicado"
+  }
 }

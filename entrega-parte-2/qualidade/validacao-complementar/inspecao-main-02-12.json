@@ -1,0 +1,53 @@
+{
+  "data": "2026-12-02",
+  "metodo": "Inspeção GitHub branch main, árvore recursiva e arquivos; sem teste de deploy",
+  "repositorios": {
+    "documentacao": {
+      "head": "26468ffbb704e8eaa751b3a26ea7ccd17455fcca",
+      "arquivos": 47
+    },
+    "backend": {
+      "head": "e2093451db2893da1ceda861584b6fdc2cd0f3b3",
+      "arquivos": 143
+    },
+    "frontend": {
+      "head": "69bcf9498230057f317dd6ae0dd93ed4d704fed5",
+      "arquivos": 14,
+      "pr": 2
+    }
+  },
+  "openapi": {
+    "git_blob_sha1": "7c8591ce0f4ad149f337501626f3bdd0d4b0db95",
+    "sha256": "61535e35555300a5a6076ac4941b767dc9420768350ab7072246c972ca839e2e",
+    "operacoes": 32,
+    "diferencas": [
+      {
+        "path": "/api/v1/demands/",
+        "method": "GET",
+        "fields": [
+          "security"
+        ],
+        "baseline_security": null,
+        "published_security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/demands/{id}/",
+        "method": "GET",
+        "fields": [
+          "security"
+        ],
+        "baseline_security": null,
+        "published_security": [
+          {
+            "cookieAuth": []
+          }
+        ]
+      }
+    ]
+  },
+  "limites": "Sem push, acesso autenticado ou homologação nova; não identifica commit implantado."
+}

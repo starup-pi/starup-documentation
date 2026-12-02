@@ -1,0 +1,29 @@
+{
+  "data": "2026-12-02",
+  "fonte": "GitHub: comparação de baseline com main",
+  "permissao": "leitura, sem push",
+  "repositorios": {
+    "backend": {
+      "baseline": "e2093451db2893da1ceda861584b6fdc2cd0f3b3",
+      "comparacao_main": "identical",
+      "ahead_by": 0,
+      "behind_by": 0,
+      "url": "https://github.com/starup-pi/starup-backend/compare/e2093451db2893da1ceda861584b6fdc2cd0f3b3...main"
+    },
+    "frontend": {
+      "baseline": "14855eb5719f78cb9c4e37f1fb28173b7f841e01",
+      "comparacao_main": "ahead",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "arquivos_modificados": [
+        "README.md",
+        "app.css",
+        "app.js",
+        "index.html",
+        "service-worker.js",
+        "tests/service-worker.test.cjs"
+      ],
+      "url": "https://github.com/starup-pi/starup-frontend/compare/14855eb5719f78cb9c4e37f1fb28173b7f841e01...main"
+    }
+  }
+}

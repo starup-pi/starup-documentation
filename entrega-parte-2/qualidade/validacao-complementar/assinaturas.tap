@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: Teste: preço, comissão, repasse e duração
+ok 1 - Teste: preço, comissão, repasse e duração
+  ---
+  duration_ms: 4.220934
+  type: 'test'
+  ...
+# Subtest: Mensal: preço e divisão, sem duração de piloto
+ok 2 - Mensal: preço e divisão, sem duração de piloto
+  ---
+  duration_ms: 1.338598
+  type: 'test'
+  ...
+# Subtest: Plano inválido não abre modal
+ok 3 - Plano inválido não abre modal
+  ---
+  duration_ms: 2.55314
+  type: 'test'
+  ...
+# Subtest: Sem consentimento não conclui
+ok 4 - Sem consentimento não conclui
+  ---
+  duration_ms: 1.270526
+  type: 'test'
+  ...
+# Subtest: Simulação piloto de 30 dias
+ok 5 - Simulação piloto de 30 dias
+  ---
+  duration_ms: 1.840956
+  type: 'test'
+  ...
+# Subtest: Simulação piloto de 45 dias
+ok 6 - Simulação piloto de 45 dias
+  ---
+  duration_ms: 1.385309
+  type: 'test'
+  ...
+# Subtest: Simulação mensal explícita sem API
+ok 7 - Simulação mensal explícita sem API
+  ---
+  duration_ms: 1.97641
+  type: 'test'
+  ...
+# Subtest: Fechar limpa escolha e consentimento
+ok 8 - Fechar limpa escolha e consentimento
+  ---
+  duration_ms: 1.226189
+  type: 'test'
+  ...
+# Subtest: Reabrir outro plano exige novo consentimento
+ok 9 - Reabrir outro plano exige novo consentimento
+  ---
+  duration_ms: 1.639152
+  type: 'test'
+  ...
+# Subtest: Divisão monetária conserva centavos
+ok 10 - Divisão monetária conserva centavos
+  ---
+  duration_ms: 1.639332
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.910246

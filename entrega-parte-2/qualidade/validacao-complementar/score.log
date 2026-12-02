@@ -1,0 +1,14 @@
+SHA256 fonte: e4d72ea6d77bb0d16b1342519bcfd2074397c6f5ef7ba8288dfbfe2bf6c7bcce
+test_cold_start_compatible (__main__.TestScore.test_cold_start_compatible) ... ok
+test_cold_start_incompatible (__main__.TestScore.test_cold_start_incompatible) ... ok
+test_monotonic_history (__main__.TestScore.test_monotonic_history) ... ok
+test_normalization (__main__.TestScore.test_normalization) ... ok
+test_rank_tie (__main__.TestScore.test_rank_tie) ... ok
+test_reviewed_completion (__main__.TestScore.test_reviewed_completion) ... ok
+test_sector_weight (__main__.TestScore.test_sector_weight) ... ok
+test_threshold_seal (__main__.TestScore.test_threshold_seal) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
