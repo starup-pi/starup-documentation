@@ -1,0 +1,13 @@
+id,regra,origem,caso,rubrica
+RN-001,Papel imutável pela API de referência,RF-001,CT-01,RUB-01-02
+RN-002,Uma proposta por startup/demanda pública e aberta,RF-003,CT-03,RUB-02-03
+RN-003,Aceite exclusivo e transacional; rejeitar demais pendentes,RF-004,CT-03,RUB-02-03
+RN-004,Avaliação única inteira 1–5 pelo proprietário após entrega,RF-006,CT-02,RUB-09-02
+RN-005,"Investidor não escreve demanda, proposta ou avaliação na baseline",RF-007,CT-04,RUB-08-01
+RN-006,Visibilidade e acesso conforme autoria e participação,RF-007,CT-04,RUB-08-02
+RN-007,Demanda pública e OPEN pode receber proposta; cancelamento e edição por estado,RF-002,CT-02,RUB-09-02
+RN-COM-01,Acesso básico gratuito aos três papéis,DOC-MONET,CT-PAY-01,RUB-07-05
+RN-COM-02,"Piloto R$ 19,90, 30–45 dias; R$ 7,99 StarUP e R$ 11,91 startup",DOC-MONET,CT-PAY-01,RUB-07-05
+RN-COM-03,"Continuidade opcional R$ 34,90; 25% arredondados a R$ 8,73; saldo R$ 26,17",DOC-MONET,CT-PAY-02,RUB-07-05
+RN-COM-04,Continuidade só após autorização expressa; sem renovação automática do piloto,DOC-MONET,CT-PAY-02,RUB-07-05
+RN-COM-05,Divisão proposta de aporte 50/50; acordo prévio e revisão jurídica; não equity,DOC-MONET,CT-PAY-03,RUB-07-05

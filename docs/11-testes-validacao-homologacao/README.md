@@ -1,4 +1,39 @@
+---
+document_id: "DOC-PI-05-STARUP-9D35638DFFDD"
+title: "Módulo 11 — Qualidade, testes, validação e homologação"
+version: "2.0.0"
+status: "Em revisão"
+created_at: "2026-12-02"
+updated_at: "2026-12-02"
+authors:
+  - name: "João Pedro"
+    role: "CTO / Líder Técnico"
+  - name: "Luís Augusto"
+    role: "Desenvolvedor Backend"
+  - name: "Victor Torres"
+    role: "Desenvolvedor Frontend"
+  - name: "Marlio Ramos"
+    role: "Líder de Documentação"
+  - name: "Guilherme Ramos"
+    role: "Líder de UX/UI e Desenvolvedor Backend"
+  - name: "Giseli Felix"
+    role: "Apresentação, Apoio Geral, Figma e Documentação"
+domain: "Matchmaking e validação comercial de startups"
+tech_stack: ["HTML", "CSS", "JavaScript", "PWA", "Python", "Django", "Django REST Framework", "PostgreSQL", "Redis (conforme configuração)", "Git", "GitHub", "pytest", "Node.js", "Vercel", "Render", "Matchmaking por regras", "Simulação de contratação"]
+compliance_standards: ["IEEE 830", "ISO/IEC 25010", "RESTful OpenAPI 3.0"]
+project_id: "PI-05-STARUP"
+product_version: "2.0"
+document_type: "HISTORICO_CONSOLIDADO"
+source_scope: "Consolidação documental; evidências e limites no conteúdo"
+---
+
 # Módulo 11 — Qualidade, testes, validação e homologação
+
+> **Leitura vigente (02/12/2026):** [Atualização consolidada](../../entrega-parte-2/atualizacao-vigente.md) · [Inspeção da main](../../entrega-parte-2/tecnica/inspecao-github.md). As informações históricas abaixo são preservadas; o ranking por regras e a simulação de contratação são os recursos verificados na main.
+
+<!-- STARUP-PARTE-2-2026-12-02 -->
+> **Atualização de 02/12/2026 — versão 2.0.** Consulte a [entrega consolidada](../../entrega-parte-2/README.md) e o [registro vigente](../../entrega-parte-2/atualizacao-vigente.md). Preservamos a análise histórica abaixo. Machine Learning e pagamentos são informados como implementados pela equipe; homologação específica não comprovada. Os valores de mercado vigentes constam em [TAM/SAM/SOM](../../entrega-parte-2/negocio/tam-sam-som.md).
+<!-- /STARUP-PARTE-2-2026-12-02 -->
 
 [← Índice mestre](../../README.md) · [Resultados vigentes](../../evidencias-publicas/README.md) · [Matriz acadêmica](../../academico/avaliacao.md)
 
@@ -169,3 +204,7 @@ O arquivo `cenarios_complementares_por_perfil.csv` adiciona 14 verificações li
 
 - [Catálogo de entregáveis do módulo](../../rastreabilidade/README.md#modulo-11)
 - [Metadados históricos do módulo](../../metadados/README.md#modulo-11)
+
+## Consolidação final
+
+[Relatório V&V](../../entrega-parte-2/qualidade/relatorio-verificacao-validacao.md) · [Termo de homologação](../../entrega-parte-2/qualidade/termo-de-homologacao.md).

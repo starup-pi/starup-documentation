@@ -1,0 +1,1763 @@
+openapi: 3.0.3
+info:
+  title: StarUP API
+  version: 1.0.0
+  description: Demandas, propostas, avaliações e feed público.
+paths:
+  /api/v1/auth/csrf/:
+    get:
+      operationId: auth_csrf_retrieve
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Csrf'
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Csrf'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegistrationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegistrationRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/categories/:
+    get:
+      operationId: categories_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Um número de página dentro do conjunto de resultados paginado.
+        schema:
+          type: integer
+      tags:
+      - categories
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoryList'
+          description: ''
+  /api/v1/clients/{id}/:
+    get:
+      operationId: clients_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - clients
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicClient'
+          description: ''
+  /api/v1/clients/{id}/demands/:
+    get:
+      operationId: clients_demands_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: status
+        schema:
+          enum:
+          - OPEN
+          - IN_PROGRESS
+          - COMPLETED
+          - CANCELLED
+          type: string
+          minLength: 1
+        description: |-
+          * `OPEN` - OPEN
+          * `IN_PROGRESS` - IN_PROGRESS
+          * `COMPLETED` - COMPLETED
+          * `CANCELLED` - CANCELLED
+      tags:
+      - clients
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDemandList'
+          description: ''
+  /api/v1/demand-images/{image_id}/:
+    get:
+      operationId: demand_images_retrieve
+      parameters:
+      - in: path
+        name: image_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - demand-images
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+            image/png:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/demands/:
+    get:
+      operationId: demands_list
+      parameters:
+      - in: query
+        name: mine
+        schema:
+          type: boolean
+          default: false
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: status
+        schema:
+          enum:
+          - OPEN
+          - IN_PROGRESS
+          - COMPLETED
+          - CANCELLED
+          type: string
+          minLength: 1
+        description: |-
+          * `OPEN` - OPEN
+          * `IN_PROGRESS` - IN_PROGRESS
+          * `COMPLETED` - COMPLETED
+          * `CANCELLED` - CANCELLED
+      - in: query
+        name: visibility
+        schema:
+          enum:
+          - PUBLIC
+          - PRIVATE
+          type: string
+          minLength: 1
+        description: |-
+          * `PUBLIC` - PUBLIC
+          * `PRIVATE` - PRIVATE
+      tags:
+      - demands
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDemandList'
+          description: ''
+    post:
+      operationId: demands_create
+      tags:
+      - demands
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DemandWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DemandWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DemandWriteRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Demand'
+          description: ''
+  /api/v1/demands/{id}/:
+    get:
+      operationId: demands_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - demands
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Demand'
+          description: ''
+    patch:
+      operationId: demands_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - demands
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDemandWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDemandWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDemandWriteRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Demand'
+          description: ''
+  /api/v1/demands/{id}/cancel/:
+    post:
+      operationId: demands_cancel_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - demands
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Demand'
+          description: ''
+  /api/v1/feed/:
+    get:
+      operationId: feed_list
+      parameters:
+      - in: query
+        name: cursor
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 1024
+      - in: query
+        name: kind
+        schema:
+          enum:
+          - ALL
+          - DEMAND
+          - REVIEWED_SOLUTION
+          - STARTUP
+          type: string
+          default: ALL
+          minLength: 1
+        description: |-
+          * `ALL` - ALL
+          * `DEMAND` - DEMAND
+          * `REVIEWED_SOLUTION` - REVIEWED_SOLUTION
+          * `STARTUP` - STARTUP
+      - in: query
+        name: tag
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 30
+      tags:
+      - feed
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFeedPostList'
+          description: ''
+  /api/v1/matchmaking/demands/{demand_id}/:
+    get:
+      operationId: matchmaking_demands_list
+      description: Returns ranked startup matches for a specific demand.
+      parameters:
+      - in: path
+        name: demand_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - matchmaking
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DemandMatchResult'
+          description: ''
+  /api/v1/matchmaking/recommended-demands/:
+    get:
+      operationId: matchmaking_recommended_demands_list
+      description: Returns open demands ranked by sector match for the authenticated
+        startup.
+      tags:
+      - matchmaking
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RecommendedDemandResult'
+          description: ''
+  /api/v1/matchmaking/traction-showcase/:
+    get:
+      operationId: matchmaking_traction_showcase_list
+      description: Returns active startups ranked by client-reviewed delivery history.
+      parameters:
+      - in: query
+        name: min_score
+        schema:
+          type: number
+          format: double
+          maximum: 100.0
+          minimum: 0.0
+          default: 0.0
+      tags:
+      - matchmaking
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DemandMatchResult'
+          description: ''
+  /api/v1/me/:
+    get:
+      operationId: me_retrieve
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrivateAccount'
+          description: ''
+    delete:
+      operationId: me_destroy
+      tags:
+      - me
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/my-startups/{id}/:
+    patch:
+      operationId: my_startups_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - my-startups
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStartupUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedStartupUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedStartupUpdateRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/push/config/:
+    get:
+      operationId: push_config_retrieve
+      tags:
+      - push
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PushConfig'
+          description: ''
+  /api/v1/push/subscriptions/:
+    post:
+      operationId: push_subscriptions_create
+      tags:
+      - push
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PushSubscriptionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PushSubscriptionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PushSubscriptionRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PushSubscriptionResult'
+          description: ''
+  /api/v1/push/subscriptions/{subscription_id}/:
+    delete:
+      operationId: push_subscriptions_destroy
+      parameters:
+      - in: path
+        name: subscription_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - push
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/reviews/:
+    post:
+      operationId: reviews_create
+      tags:
+      - reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewCreateRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Review'
+          description: ''
+  /api/v1/solutions/:
+    get:
+      operationId: solutions_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Um número de página dentro do conjunto de resultados paginado.
+        schema:
+          type: integer
+      tags:
+      - solutions
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSolutionList'
+          description: ''
+    post:
+      operationId: solutions_create
+      tags:
+      - solutions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SolutionCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SolutionCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SolutionCreateRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solution'
+          description: ''
+  /api/v1/solutions/{id}/:
+    get:
+      operationId: solutions_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - solutions
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solution'
+          description: ''
+  /api/v1/solutions/{id}/history/:
+    get:
+      operationId: solutions_history_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: page
+        required: false
+        in: query
+        description: Um número de página dentro do conjunto de resultados paginado.
+        schema:
+          type: integer
+      tags:
+      - solutions
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStatusEventList'
+          description: ''
+  /api/v1/solutions/{id}/transition/:
+    post:
+      operationId: solutions_transition_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - solutions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SolutionTransitionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SolutionTransitionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SolutionTransitionRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solution'
+          description: ''
+  /api/v1/startups/:
+    get:
+      operationId: startups_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Um número de página dentro do conjunto de resultados paginado.
+        schema:
+          type: integer
+      tags:
+      - startups
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPublicStartupList'
+          description: ''
+  /api/v1/startups/{id}/:
+    get:
+      operationId: startups_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - startups
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicStartup'
+          description: ''
+  /api/v1/startups/{id}/demands/:
+    get:
+      operationId: startups_demands_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+      - in: query
+        name: status
+        schema:
+          enum:
+          - OPEN
+          - IN_PROGRESS
+          - COMPLETED
+          - CANCELLED
+          type: string
+          minLength: 1
+        description: |-
+          * `OPEN` - OPEN
+          * `IN_PROGRESS` - IN_PROGRESS
+          * `COMPLETED` - COMPLETED
+          * `CANCELLED` - CANCELLED
+      tags:
+      - startups
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDemandList'
+          description: ''
+components:
+  schemas:
+    AuthorTypeEnum:
+      enum:
+      - CLIENT
+      - STARTUP
+      type: string
+      description: |-
+        * `CLIENT` - CLIENT
+        * `STARTUP` - STARTUP
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - name
+      - slug
+    Csrf:
+      type: object
+      properties:
+        csrf_token:
+          type: string
+        policy_version:
+          type: string
+      required:
+      - csrf_token
+    Demand:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/DemandImage'
+        client_id:
+          type: string
+          format: uuid
+        client_name:
+          type: string
+        rating:
+          type: integer
+          nullable: true
+        selected_startup_id:
+          type: string
+          format: uuid
+          nullable: true
+        selected_startup_name:
+          type: string
+          nullable: true
+        category_id:
+          type: string
+          format: uuid
+        category_name:
+          type: string
+        status:
+          type: string
+        visibility:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - category_id
+      - category_name
+      - client_id
+      - client_name
+      - completed_at
+      - created_at
+      - description
+      - id
+      - images
+      - rating
+      - selected_startup_id
+      - selected_startup_name
+      - status
+      - tags
+      - title
+      - updated_at
+      - visibility
+    DemandFeed:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/DemandFeedKindEnum'
+        published_at:
+          type: string
+          format: date-time
+        author_type:
+          $ref: '#/components/schemas/AuthorTypeEnum'
+        author_id:
+          type: string
+          format: uuid
+        author_name:
+          type: string
+        content:
+          $ref: '#/components/schemas/Demand'
+      required:
+      - author_id
+      - author_name
+      - author_type
+      - content
+      - id
+      - kind
+      - published_at
+    DemandFeedKindEnum:
+      enum:
+      - DEMAND
+      type: string
+      description: '* `DEMAND` - DEMAND'
+    DemandImage:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        url:
+          type: string
+      required:
+      - id
+      - url
+    DemandMatchResult:
+      type: object
+      properties:
+        startup_id:
+          type: string
+          format: uuid
+        startup_name:
+          type: string
+        startup_description:
+          type: string
+        startup_website:
+          type: string
+        startup_category:
+          type: string
+        average_rating:
+          type: number
+          format: double
+          nullable: true
+        review_count:
+          type: integer
+        completed_tests:
+          type: integer
+        has_seal:
+          type: boolean
+        score:
+          type: number
+          format: double
+        details:
+          $ref: '#/components/schemas/MatchmakingDetails'
+      required:
+      - average_rating
+      - completed_tests
+      - details
+      - has_seal
+      - review_count
+      - score
+      - startup_category
+      - startup_description
+      - startup_id
+      - startup_name
+      - startup_website
+    DemandWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 160
+        description:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        category_id:
+          type: string
+          format: uuid
+        visibility:
+          allOf:
+          - $ref: '#/components/schemas/VisibilityEnum'
+          default: PUBLIC
+        tags:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 31
+          maxItems: 8
+        images:
+          type: array
+          items:
+            type: string
+            format: binary
+          writeOnly: true
+          maxItems: 4
+        keep_image_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          writeOnly: true
+          maxItems: 4
+      required:
+      - category_id
+      - description
+      - title
+    FeedPost:
+      oneOf:
+      - $ref: '#/components/schemas/DemandFeed'
+      - $ref: '#/components/schemas/StartupFeed'
+      - $ref: '#/components/schemas/ReviewedSolutionFeed'
+      discriminator:
+        propertyName: kind
+        mapping:
+          DEMAND: '#/components/schemas/DemandFeed'
+          STARTUP: '#/components/schemas/StartupFeed'
+          REVIEWED_SOLUTION: '#/components/schemas/ReviewedSolutionFeed'
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+      required:
+      - email
+      - password
+    MatchmakingDetails:
+      type: object
+      properties:
+        score:
+          type: number
+          format: double
+        has_seal:
+          type: boolean
+        c_setor:
+          type: number
+          format: double
+        m_auditoria:
+          type: number
+          format: double
+        e_economia:
+          type: number
+          format: double
+        t_maturidade:
+          type: number
+          format: double
+      required:
+      - c_setor
+      - e_economia
+      - has_seal
+      - m_auditoria
+      - score
+      - t_maturidade
+    Message:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+      - message
+    PaginatedCategoryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+    PaginatedDemandList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Demand'
+    PaginatedFeedPostList:
+      type: object
+      required:
+      - results
+      properties:
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cD00ODY%3D"
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeedPost'
+    PaginatedPublicStartupList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicStartup'
+    PaginatedSolutionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Solution'
+    PaginatedStatusEventList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatusEvent'
+    PatchedDemandWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 160
+        description:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        category_id:
+          type: string
+          format: uuid
+        visibility:
+          allOf:
+          - $ref: '#/components/schemas/VisibilityEnum'
+          default: PUBLIC
+        tags:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 31
+          maxItems: 8
+        images:
+          type: array
+          items:
+            type: string
+            format: binary
+          writeOnly: true
+          maxItems: 4
+        keep_image_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          writeOnly: true
+          maxItems: 4
+    PatchedStartupUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 300
+        website:
+          type: string
+          format: uri
+        category:
+          type: string
+          maxLength: 40
+    PersonTypeEnum:
+      enum:
+      - PF
+      - PJ
+      type: string
+      description: |-
+        * `PF` - PF
+        * `PJ` - PJ
+    PrivateAccount:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+        legal_name:
+          type: string
+        profile:
+          type: object
+          additionalProperties: {}
+      required:
+      - email
+      - id
+      - legal_name
+      - profile
+      - role
+    PublicClient:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+        open_count:
+          type: integer
+        completed_count:
+          type: integer
+        average_rating:
+          type: number
+          format: double
+          nullable: true
+        review_count:
+          type: integer
+      required:
+      - average_rating
+      - completed_count
+      - display_name
+      - id
+      - open_count
+      - review_count
+    PublicStartup:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        website:
+          type: string
+        category:
+          type: string
+        average_rating:
+          type: number
+          format: double
+          nullable: true
+        review_count:
+          type: integer
+        completed_count:
+          type: integer
+        in_progress_count:
+          type: integer
+      required:
+      - average_rating
+      - category
+      - completed_count
+      - description
+      - id
+      - in_progress_count
+      - name
+      - review_count
+      - website
+    PushConfig:
+      type: object
+      properties:
+        public_key:
+          type: string
+      required:
+      - public_key
+    PushKeysRequest:
+      type: object
+      properties:
+        p256dh:
+          type: string
+          minLength: 1
+          maxLength: 128
+        auth:
+          type: string
+          minLength: 1
+          maxLength: 64
+      required:
+      - auth
+      - p256dh
+    PushSubscriptionRequest:
+      type: object
+      properties:
+        endpoint:
+          type: string
+          format: uri
+          minLength: 1
+          maxLength: 2048
+        keys:
+          $ref: '#/components/schemas/PushKeysRequest'
+        consent:
+          type: boolean
+      required:
+      - consent
+      - endpoint
+      - keys
+    PushSubscriptionResult:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+      required:
+      - id
+    RecommendedDemandResult:
+      type: object
+      properties:
+        demand_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        category_id:
+          type: string
+          format: uuid
+        category_name:
+          type: string
+        category_slug:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        score:
+          type: number
+          format: double
+        has_seal:
+          type: boolean
+        details:
+          $ref: '#/components/schemas/MatchmakingDetails'
+      required:
+      - category_id
+      - category_name
+      - category_slug
+      - created_at
+      - demand_id
+      - description
+      - details
+      - has_seal
+      - score
+      - title
+    RegistrationRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 255
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 128
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        policy_version:
+          type: string
+          minLength: 1
+          maxLength: 32
+        legal_name:
+          type: string
+          maxLength: 150
+        person_type:
+          $ref: '#/components/schemas/PersonTypeEnum'
+        document:
+          type: string
+          minLength: 1
+          maxLength: 32
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        startup_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 300
+        website:
+          type: string
+          format: uri
+        category:
+          type: string
+          maxLength: 40
+      required:
+      - email
+      - password
+      - policy_version
+      - role
+    Review:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        solution_id:
+          type: string
+          format: uuid
+        rating:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - created_at
+      - id
+      - rating
+      - solution_id
+    ReviewCreateRequest:
+      type: object
+      properties:
+        solution_id:
+          type: string
+          format: uuid
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+      required:
+      - rating
+      - solution_id
+    ReviewedSolutionContent:
+      type: object
+      properties:
+        review_id:
+          type: string
+          format: uuid
+        solution_id:
+          type: string
+          format: uuid
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        startup_id:
+          type: string
+          format: uuid
+        startup_name:
+          type: string
+        demand_id:
+          type: string
+          format: uuid
+        demand_title:
+          type: string
+        client_id:
+          type: string
+          format: uuid
+        client_name:
+          type: string
+        demand_description:
+          type: string
+        category_name:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/DemandImage'
+      required:
+      - category_name
+      - client_id
+      - client_name
+      - demand_description
+      - demand_id
+      - demand_title
+      - images
+      - rating
+      - review_id
+      - solution_id
+      - startup_id
+      - startup_name
+      - tags
+    ReviewedSolutionFeed:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/ReviewedSolutionFeedKindEnum'
+        published_at:
+          type: string
+          format: date-time
+        author_type:
+          $ref: '#/components/schemas/AuthorTypeEnum'
+        author_id:
+          type: string
+          format: uuid
+        author_name:
+          type: string
+        content:
+          $ref: '#/components/schemas/ReviewedSolutionContent'
+      required:
+      - author_id
+      - author_name
+      - author_type
+      - content
+      - id
+      - kind
+      - published_at
+    ReviewedSolutionFeedKindEnum:
+      enum:
+      - REVIEWED_SOLUTION
+      type: string
+      description: '* `REVIEWED_SOLUTION` - REVIEWED_SOLUTION'
+    RoleEnum:
+      enum:
+      - CLIENT
+      - STARTUP
+      - INVESTOR
+      type: string
+      description: |-
+        * `CLIENT` - CLIENT
+        * `STARTUP` - STARTUP
+        * `INVESTOR` - INVESTOR
+    Solution:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        demand_id:
+          type: string
+          format: uuid
+        startup_id:
+          type: string
+          format: uuid
+        startup_name:
+          type: string
+        proposal:
+          type: string
+        delivery:
+          type: string
+        status:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - created_at
+      - delivery
+      - demand_id
+      - id
+      - proposal
+      - startup_id
+      - startup_name
+      - status
+      - updated_at
+    SolutionCreateRequest:
+      type: object
+      properties:
+        demand_id:
+          type: string
+          format: uuid
+        proposal:
+          type: string
+          minLength: 1
+          maxLength: 10000
+      required:
+      - demand_id
+      - proposal
+    SolutionTransitionRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        delivery:
+          type: string
+          minLength: 1
+          maxLength: 10000
+      required:
+      - status
+    StartupFeed:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/StartupFeedKindEnum'
+        published_at:
+          type: string
+          format: date-time
+        author_type:
+          $ref: '#/components/schemas/AuthorTypeEnum'
+        author_id:
+          type: string
+          format: uuid
+        author_name:
+          type: string
+        content:
+          $ref: '#/components/schemas/PublicStartup'
+      required:
+      - author_id
+      - author_name
+      - author_type
+      - content
+      - id
+      - kind
+      - published_at
+    StartupFeedKindEnum:
+      enum:
+      - STARTUP
+      type: string
+      description: '* `STARTUP` - STARTUP'
+    StatusEnum:
+      enum:
+      - ACCEPTED
+      - REJECTED
+      - WITHDRAWN
+      - IN_PROGRESS
+      - DELIVERED
+      type: string
+      description: |-
+        * `ACCEPTED` - ACCEPTED
+        * `REJECTED` - REJECTED
+        * `WITHDRAWN` - WITHDRAWN
+        * `IN_PROGRESS` - IN_PROGRESS
+        * `DELIVERED` - DELIVERED
+    StatusEvent:
+      type: object
+      properties:
+        previous_status:
+          type: string
+        new_status:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - created_at
+      - new_status
+      - previous_status
+    VisibilityEnum:
+      enum:
+      - PUBLIC
+      - PRIVATE
+      type: string
+      description: |-
+        * `PUBLIC` - PUBLIC
+        * `PRIVATE` - PRIVATE
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

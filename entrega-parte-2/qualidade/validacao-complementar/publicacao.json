@@ -1,0 +1,86 @@
+{
+  "utc": "2026-12-02T17:49:01.697792+00:00",
+  "scope": "GET público, sem autenticação ou persistência; não valida fluxos completos. Não são gravados tokens, cookies, corpos ou dados de usuários.",
+  "results": [
+    {
+      "id": "PUB-01",
+      "url": "https://staruppi.vercel.app/",
+      "expected": "200 e tipo de conteúdo esperado",
+      "result": "BLOQUEADO",
+      "error_type": "URLError",
+      "elapsed_ms": 5016
+    },
+    {
+      "id": "PUB-02",
+      "url": "https://staruppi.vercel.app/manifest.json",
+      "expected": "200 e tipo de conteúdo esperado",
+      "result": "BLOQUEADO",
+      "error_type": "URLError",
+      "elapsed_ms": 5015
+    },
+    {
+      "id": "PUB-03",
+      "url": "https://staruppi.vercel.app/service-worker.js",
+      "expected": "200 e tipo de conteúdo esperado",
+      "result": "BLOQUEADO",
+      "error_type": "URLError",
+      "elapsed_ms": 5014
+    },
+    {
+      "id": "PUB-04",
+      "url": "https://staruppi.vercel.app/privacy.html",
+      "expected": "200 e tipo de conteúdo esperado",
+      "result": "BLOQUEADO",
+      "error_type": "URLError",
+      "elapsed_ms": 5006
+    },
+    {
+      "id": "PUB-05",
+      "url": "https://starup-backend.onrender.com/api/v1/auth/csrf/",
+      "expected": "200 e tipo de conteúdo esperado",
+      "result": "BLOQUEADO",
+      "error_type": "URLError",
+      "elapsed_ms": 5006
+    },
+    {
+      "id": "PUB-06",
+      "url": "https://starup-backend.onrender.com/api/v1/feed/",
+      "expected": "200 e tipo de conteúdo esperado",
+      "result": "BLOQUEADO",
+      "error_type": "URLError",
+      "elapsed_ms": 5006
+    },
+    {
+      "id": "PUB-07",
+      "url": "https://starup-backend.onrender.com/api/v1/categories/",
+      "expected": "200 e tipo de conteúdo esperado",
+      "result": "BLOQUEADO",
+      "error_type": "URLError",
+      "elapsed_ms": 5006
+    },
+    {
+      "id": "PUB-08",
+      "url": "https://starup-backend.onrender.com/api/v1/matchmaking/traction-showcase/",
+      "expected": "200 e tipo de conteúdo esperado",
+      "result": "BLOQUEADO",
+      "error_type": "URLError",
+      "elapsed_ms": 5006
+    },
+    {
+      "id": "PUB-09",
+      "url": "https://starup-backend.onrender.com/api/v1/me/",
+      "expected": "401 ou 403",
+      "result": "BLOQUEADO",
+      "error_type": "URLError",
+      "elapsed_ms": 5006
+    },
+    {
+      "id": "PUB-10",
+      "url": "https://starup-backend.onrender.com/api/v1/matchmaking/recommended-demands/",
+      "expected": "401 ou 403",
+      "result": "BLOQUEADO",
+      "error_type": "URLError",
+      "elapsed_ms": 1
+    }
+  ]
+}

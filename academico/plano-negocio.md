@@ -1,4 +1,37 @@
+---
+document_id: "DOC-PI-05-STARUP-0FF83CA6D008"
+title: "3. Plano de negócio, pesquisa, validação e estratégia"
+version: "2.0.0"
+status: "Em revisão"
+created_at: "2026-12-02"
+updated_at: "2026-12-02"
+authors:
+  - name: "João Pedro"
+    role: "CTO / Líder Técnico"
+  - name: "Luís Augusto"
+    role: "Desenvolvedor Backend"
+  - name: "Victor Torres"
+    role: "Desenvolvedor Frontend"
+  - name: "Marlio Ramos"
+    role: "Líder de Documentação"
+  - name: "Guilherme Ramos"
+    role: "Líder de UX/UI e Desenvolvedor Backend"
+  - name: "Giseli Felix"
+    role: "Apresentação, Apoio Geral, Figma e Documentação"
+domain: "Matchmaking e validação comercial de startups"
+tech_stack: ["HTML", "CSS", "JavaScript", "PWA", "Python", "Django", "Django REST Framework", "PostgreSQL", "Redis (conforme configuração)", "Git", "GitHub", "pytest", "Node.js", "Vercel", "Render", "Matchmaking por regras", "Simulação de contratação"]
+compliance_standards: ["IEEE 830", "ISO/IEC 25010", "RESTful OpenAPI 3.0"]
+project_id: "PI-05-STARUP"
+product_version: "2.0"
+document_type: "HISTORICO_CONSOLIDADO"
+source_scope: "Consolidação documental; evidências e limites no conteúdo"
+---
+
 # 3. Plano de negócio, pesquisa, validação e estratégia
+
+<!-- STARUP-PARTE-2-2026-12-02 -->
+> **Atualização de 02/12/2026:** [Plano atualizado](../entrega-parte-2/negocio/plano-de-negocio.md) · [Go-to-Market](../entrega-parte-2/negocio/go-to-market.md) · [Monetização](../entrega-parte-2/negocio/modelo-de-monetizacao.md) · [TAM/SAM/SOM vigente](../entrega-parte-2/negocio/tam-sam-som.md). O TAM vigente é R$ 1.084.173,55, sem filtro nacional; o TAM filtrado histórico não deve ser usado para a entrega atual. [Registro vigente](../entrega-parte-2/atualizacao-vigente.md).
+<!-- /STARUP-PARTE-2-2026-12-02 -->
 
 [← Índice mestre](../README.md) · [Resultados vigentes](../evidencias-publicas/README.md) · [Matriz acadêmica](avaliacao.md)
 

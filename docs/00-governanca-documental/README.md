@@ -1,4 +1,39 @@
+---
+document_id: "DOC-PI-05-STARUP-DE5BE428529F"
+title: "Módulo 00 — Governança documental"
+version: "2.0.0"
+status: "Em revisão"
+created_at: "2026-12-02"
+updated_at: "2026-12-02"
+authors:
+  - name: "João Pedro"
+    role: "CTO / Líder Técnico"
+  - name: "Luís Augusto"
+    role: "Desenvolvedor Backend"
+  - name: "Victor Torres"
+    role: "Desenvolvedor Frontend"
+  - name: "Marlio Ramos"
+    role: "Líder de Documentação"
+  - name: "Guilherme Ramos"
+    role: "Líder de UX/UI e Desenvolvedor Backend"
+  - name: "Giseli Felix"
+    role: "Apresentação, Apoio Geral, Figma e Documentação"
+domain: "Matchmaking e validação comercial de startups"
+tech_stack: ["HTML", "CSS", "JavaScript", "PWA", "Python", "Django", "Django REST Framework", "PostgreSQL", "Redis (conforme configuração)", "Git", "GitHub", "pytest", "Node.js", "Vercel", "Render", "Matchmaking por regras", "Simulação de contratação"]
+compliance_standards: ["IEEE 830", "ISO/IEC 25010", "RESTful OpenAPI 3.0"]
+project_id: "PI-05-STARUP"
+product_version: "2.0"
+document_type: "HISTORICO_CONSOLIDADO"
+source_scope: "Consolidação documental; evidências e limites no conteúdo"
+---
+
 # Módulo 00 — Governança documental
+
+> **Leitura vigente (02/12/2026):** [Atualização consolidada](../../entrega-parte-2/atualizacao-vigente.md) · [Inspeção da main](../../entrega-parte-2/tecnica/inspecao-github.md). As informações históricas abaixo são preservadas; o ranking por regras e a simulação de contratação são os recursos verificados na main.
+
+<!-- STARUP-PARTE-2-2026-12-02 -->
+> **Atualização de 02/12/2026 — versão 2.0.** Consulte a [entrega consolidada](../../entrega-parte-2/README.md) e o [registro vigente](../../entrega-parte-2/atualizacao-vigente.md). Preservamos a análise histórica abaixo. Machine Learning e pagamentos são informados como implementados pela equipe; homologação específica não comprovada. Os valores de mercado vigentes constam em [TAM/SAM/SOM](../../entrega-parte-2/negocio/tam-sam-som.md).
+<!-- /STARUP-PARTE-2-2026-12-02 -->
 
 [← Índice mestre](../../README.md) · [Resultados vigentes](../../evidencias-publicas/README.md) · [Matriz acadêmica](../../academico/avaliacao.md)
 
@@ -18,7 +53,7 @@
 | Autor | Equipe StarUP |
 | Responsáveis pela conferência | Marlio Ramos: documentação; João Pedro, Victor Torres e Luis Augusto: partes técnicas; professores: avaliação acadêmica conforme atribuição |
 | Aprovação formal | Não registrada para esta versão |
-| Status | VALIDADO|
+| Status | VALIDADO (documentalmente) |
 | Público | Equipe StarUP, orientadores e mantenedores |
 
 ##### Termos técnicos deste módulo
@@ -119,7 +154,7 @@ Dados reais e acessos ainda necessários (`DADOS_REAIS_PARA_CONCLUSAO.md`).
 
 > Atualização da edição 2.0: 255 testes backend em PostgreSQL e 30 testes frontend com adaptação de leitura CRLF/LF para Windows aprovados; 94 verificações HTTP locais aprovadas; restauração de 27 tabelas e uma imagem conferida. Site publicado, acessibilidade completa, carga/desempenho e push real não foram testados nesta rodada. A restauração cobre somente dados fictícios locais. Não há aceite formal. Resultados e limites (`../11_Qualidade_Testes_Validacao_e_Homologacao/RELATORIO_TESTES_LOCAIS_2026_11_17.md`).
 
-Equipe StarUP · Versão 2.0 · 17/11/2026 · Em revisão
+Equipe StarUP · Versão 2.0 · 01/12/2026 · Em revisão
 
 Neste módulo, apresentamos os conceitos, as regras e os procedimentos que utilizamos no StarUP. Registramos os resultados disponíveis e as verificações necessárias para concluir a entrega.
 
@@ -176,7 +211,7 @@ Consultar o resumo do módulo (`README.md`), o glossário (`../00_Governanca_Doc
 
 Equipe StarUP
 
-Versão 2.0 · 17/11/2026 · 
+Versão 2.0 · 17/11/2026
 
 Este glossário explica os termos usados na documentação do StarUP. Os nomes técnicos permanecem para ajudar a equipe a localizar o mesmo assunto no código.
 
@@ -277,7 +312,7 @@ Voltar ao índice (`../README.md`)
 | Versão | Data | Descrição |
 |---|---|---|
 | 1.0 | 29/10/2026 | Primeira edição, com validação parcial e patches propostos. |
-| 2.0 | 17/11/2026 | Revisão de consistência, suíte PostgreSQL completa, fluxo HTTP e restauração locais, evidências e pendências atualizadas. |
+| 2.0 | 01/12/2026 | Revisão de consistência, suíte PostgreSQL completa, fluxo HTTP e restauração locais, evidências e pendências atualizadas. |
 
 A versão do documento é distinta dos commits, bibliotecas e identificadores de rodadas. Os relatórios históricos preservam suas versões e datas; não são o estado vigente. A edição 2.0 não atribui revisão ou aprovação humana a integrante ou professor.
 
@@ -320,3 +355,7 @@ As decisões de cadastro, organização e escopo estão registradas. Permanecem 
 
 - [Catálogo de entregáveis do módulo](../../rastreabilidade/README.md#modulo-00)
 - [Metadados históricos do módulo](../../metadados/README.md#modulo-00)
+
+## Validação em Pull Requests
+
+O workflow `.github/workflows/validar-documentacao.yml` executa o validador Docs-as-Code em cada PR e push para main, com permissão somente leitura. A simulação local valida o script; a execução remota depende da publicação. O manifesto deve ser regenerado sempre que houver alterações.

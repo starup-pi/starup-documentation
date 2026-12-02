@@ -1,4 +1,37 @@
+---
+document_id: "DOC-PI-05-STARUP-2760AE53FECC"
+title: "1. Síntese executiva e resultados vigentes"
+version: "2.0.0"
+status: "Em revisão"
+created_at: "2026-12-02"
+updated_at: "2026-12-02"
+authors:
+  - name: "João Pedro"
+    role: "CTO / Líder Técnico"
+  - name: "Luís Augusto"
+    role: "Desenvolvedor Backend"
+  - name: "Victor Torres"
+    role: "Desenvolvedor Frontend"
+  - name: "Marlio Ramos"
+    role: "Líder de Documentação"
+  - name: "Guilherme Ramos"
+    role: "Líder de UX/UI e Desenvolvedor Backend"
+  - name: "Giseli Felix"
+    role: "Apresentação, Apoio Geral, Figma e Documentação"
+domain: "Matchmaking e validação comercial de startups"
+tech_stack: ["HTML", "CSS", "JavaScript", "PWA", "Python", "Django", "Django REST Framework", "PostgreSQL", "Redis (conforme configuração)", "Git", "GitHub", "pytest", "Node.js", "Vercel", "Render", "Matchmaking por regras", "Simulação de contratação"]
+compliance_standards: ["IEEE 830", "ISO/IEC 25010", "RESTful OpenAPI 3.0"]
+project_id: "PI-05-STARUP"
+product_version: "2.0"
+document_type: "HISTORICO_CONSOLIDADO"
+source_scope: "Consolidação documental; evidências e limites no conteúdo"
+---
+
 # 1. Síntese executiva e resultados vigentes
+
+<!-- STARUP-PARTE-2-2026-12-02 -->
+> **Atualização de 02/12/2026:** [Relatório atualizado — revisão 01/12](../entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md) · [37 evidências](../entrega-parte-2/qualidade/indice-de-evidencias.md). Mantemos 302/302 testes locais aprovados; [registro vigente](../entrega-parte-2/atualizacao-vigente.md) separa ML e pagamentos informados pela equipe de homologação comprovada.
+<!-- /STARUP-PARTE-2-2026-12-02 -->
 
 [← Índice mestre](../README.md) · [Resultados vigentes](README.md) · [Matriz acadêmica](../academico/avaliacao.md)
 
@@ -64,3 +97,7 @@ A mensagem final observada é: “Verificacoes locais concluidas. Homologacao ex
 - [Resumo estruturado dos resultados](resultados-locais.json)
 - [Catálogo de código, figuras e fontes históricas](../metadados/inventario-evidencias.md)
 - [Protocolo e relatório integrado de qualidade](../diagramas/complementos.md)
+
+## Inspeção de 02/12/2026
+
+[Revisão da main e fontes](../entrega-parte-2/tecnica/inspecao-github.md) confirma que o PR #2 adicionou uma simulação de contratação, sem cobrança ou persistência. O score publicado é determinístico. Nenhum novo resultado integrado foi atribuído ao produto.

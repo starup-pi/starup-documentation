@@ -1,0 +1,3 @@
+Execução: python -m pytest -q --collect-only
+Resultado: bloqueado na importação de conftest.py — ModuleNotFoundError: No module named django.
+Código de saída: 4. PostgreSQL e dependências não disponíveis nesta sessão. Nenhum teste backend integrado executado.

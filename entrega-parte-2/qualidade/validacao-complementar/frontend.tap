@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: recommended demand opens the actual proposal form and submits its demand ID
+ok 1 - recommended demand opens the actual proposal form and submits its demand ID
+  ---
+  duration_ms: 69.787453
+  type: 'test'
+  ...
+# Subtest: late recommendation response cannot overwrite a newer traction tab
+ok 2 - late recommendation response cannot overwrite a newer traction tab
+  ---
+  duration_ms: 2.512848
+  type: 'test'
+  ...
+# Subtest: logout clears private matchmaking immediately and invalidates pending requests
+ok 3 - logout clears private matchmaking immediately and invalidates pending requests
+  ---
+  duration_ms: 4.032463
+  type: 'test'
+  ...
+# Subtest: failed refresh removes previous recommendations and exposes retry feedback
+ok 4 - failed refresh removes previous recommendations and exposes retry feedback
+  ---
+  duration_ms: 3.986393
+  type: 'test'
+  ...
+# Subtest: pending recommended demand detail cannot open after logout
+ok 5 - pending recommended demand detail cannot open after logout
+  ---
+  duration_ms: 3.05322
+  type: 'test'
+  ...
+# Subtest: startup categories use backend slugs and preserve existing profile values
+ok 6 - startup categories use backend slugs and preserve existing profile values
+  ---
+  duration_ms: 2.581731
+  type: 'test'
+  ...
+# Subtest: clients can reach scoped demand rankings and logout discards demand context
+ok 7 - clients can reach scoped demand rankings and logout discards demand context
+  ---
+  duration_ms: 3.47858
+  type: 'test'
+  ...
+# Subtest: late session restoration cannot restore a logged-out account
+ok 8 - late session restoration cannot restore a logged-out account
+  ---
+  duration_ms: 4.082879
+  type: 'test'
+  ...
+# Subtest: proposal completion after logout cannot repopulate recommendation state
+ok 9 - proposal completion after logout cannot repopulate recommendation state
+  ---
+  duration_ms: 10.731344
+  type: 'test'
+  ...
+# Subtest: social feed renders public authors, full text, tags, images and real 1-to-5 ratings
+ok 10 - social feed renders public authors, full text, tags, images and real 1-to-5 ratings
+  ---
+  duration_ms: 7.293336
+  type: 'test'
+  ...
+# Subtest: image galleries reject remote and executable URLs
+ok 11 - image galleries reject remote and executable URLs
+  ---
+  duration_ms: 1.855309
+  type: 'test'
+  ...
+# Subtest: composer validates image limits atomically and allows removing selected previews
+ok 12 - composer validates image limits atomically and allows removing selected previews
+  ---
+  duration_ms: 5.964637
+  type: 'test'
+  ...
+# Subtest: composer multipart payload preserves repeated files and explicit clearing of tags/images
+ok 13 - composer multipart payload preserves repeated files and explicit clearing of tags/images
+  ---
+  duration_ms: 4.121356
+  type: 'test'
+  ...
+# Subtest: composer tags enforce count, length and case-insensitive duplicates
+ok 14 - composer tags enforce count, length and case-insensitive duplicates
+  ---
+  duration_ms: 1.564713
+  type: 'test'
+  ...
+# Subtest: composer draft survives navigating away and reopening the publication page
+ok 15 - composer draft survives navigating away and reopening the publication page
+  ---
+  duration_ms: 1.755179
+  type: 'test'
+  ...
+# Subtest: api sends FormData unchanged without forcing the JSON content type
+ok 16 - api sends FormData unchanged without forcing the JSON content type
+  ---
+  duration_ms: 1.740897
+  type: 'test'
+  ...
+# Subtest: public profile history is credential-independent and stale profile responses are ignored
+ok 17 - public profile history is credential-independent and stale profile responses are ignored
+  ---
+  duration_ms: 2.039006
+  type: 'test'
+  ...
+# Subtest: tutorials remain confined to overview and publishing is a dedicated view
+ok 18 - tutorials remain confined to overview and publishing is a dedicated view
+  ---
+  duration_ms: 2.5404
+  type: 'test'
+  ...
+# Subtest: private endpoints and mutations never enter cache
+ok 19 - private endpoints and mutations never enter cache
+  ---
+  duration_ms: 40.017586
+  type: 'test'
+  ...
+# Subtest: feed refresh discards credentials and authorization headers
+ok 20 - feed refresh discards credentials and authorization headers
+  ---
+  duration_ms: 7.111792
+  type: 'test'
+  ...
+# Subtest: cached feed remains available offline
+ok 21 - cached feed remains available offline
+  ---
+  duration_ms: 3.114943
+  type: 'test'
+  ...
+# Subtest: refresh returns current public feed instead of the previous cached version
+ok 22 - refresh returns current public feed instead of the previous cached version
+  ---
+  duration_ms: 4.652095
+  type: 'test'
+  ...
+# Subtest: a saved feed is used only after a network failure
+ok 23 - a saved feed is used only after a network failure
+  ---
+  duration_ms: 4.6289
+  type: 'test'
+  ...
+# Subtest: unavailable cache storage does not discard a successful network response
+ok 24 - unavailable cache storage does not discard a successful network response
+  ---
+  duration_ms: 2.097474
+  type: 'test'
+  ...
+# Subtest: expired cached feed is rejected offline
+ok 25 - expired cached feed is rejected offline
+  ---
+  duration_ms: 2.58128
+  type: 'test'
+  ...
+# Subtest: a private response is never cached even on the public feed URL
+ok 26 - a private response is never cached even on the public feed URL
+  ---
+  duration_ms: 1.97569
+  type: 'test'
+  ...
+# Subtest: feed cache is capped at ten pages
+ok 27 - feed cache is capped at ten pages
+  ---
+  duration_ms: 18.652689
+  type: 'test'
+  ...
+# Subtest: activation removes previous-brand caches and preserves current StarUP caches
+ok 28 - activation removes previous-brand caches and preserves current StarUP caches
+  ---
+  duration_ms: 1.891774
+  type: 'test'
+  ...
+# Subtest: worker update waits for explicit activation
+ok 29 - worker update waits for explicit activation
+  ---
+  duration_ms: 1.159002
+  type: 'test'
+  ...
+# Subtest: logout clears data cache while preserving shell
+ok 30 - logout clears data cache while preserving shell
+  ---
+  duration_ms: 1.108357
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 193.549657

@@ -3,3 +3,15 @@
 *.csv text eol=lf
 *.json text eol=lf
 *.mmd text eol=lf
+
+*.yaml text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.tap text eol=lf
+*.log text eol=lf
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.png binary
+*.js text eol=lf
+*.cjs text eol=lf

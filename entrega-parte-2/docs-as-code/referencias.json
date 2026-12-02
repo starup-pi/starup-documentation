@@ -1,0 +1,469 @@
+{
+  "DOC-LEAN": {
+    "tipo": "ARTEFATO",
+    "descricao": "Lean Canvas",
+    "path": "entrega-parte-2/negocio/lean-canvas.md"
+  },
+  "DOC-BMC": {
+    "tipo": "ARTEFATO",
+    "descricao": "Business Model Canvas",
+    "path": "entrega-parte-2/negocio/business-model-canvas.md"
+  },
+  "DOC-CANVAS-MONET": {
+    "tipo": "ARTEFATO",
+    "descricao": "Canvas de Monetização",
+    "path": "entrega-parte-2/negocio/canvas-de-monetizacao.md"
+  },
+  "DOC-MONET": {
+    "tipo": "ARTEFATO",
+    "descricao": "Análise de monetização",
+    "path": "entrega-parte-2/negocio/modelo-de-monetizacao.md"
+  },
+  "DOC-TAM": {
+    "tipo": "ARTEFATO",
+    "descricao": "TAM/SAM/SOM",
+    "path": "entrega-parte-2/negocio/tam-sam-som.md"
+  },
+  "DOC-GTM": {
+    "tipo": "ARTEFATO",
+    "descricao": "Go-to-Market",
+    "path": "entrega-parte-2/negocio/go-to-market.md"
+  },
+  "DOC-PLANO": {
+    "tipo": "ARTEFATO",
+    "descricao": "Plano de negócio",
+    "path": "entrega-parte-2/negocio/plano-de-negocio.md"
+  },
+  "DOC-PLANO-RES": {
+    "tipo": "ARTEFATO",
+    "descricao": "Plano resumido",
+    "path": "entrega-parte-2/negocio/plano-de-negocio-resumido.md"
+  },
+  "DOC-LGPD": {
+    "tipo": "ARTEFATO",
+    "descricao": "Governança e LGPD",
+    "path": "entrega-parte-2/../docs/10-seguranca-privacidade-lgpd/README.md"
+  },
+  "DOC-VV": {
+    "tipo": "ARTEFATO",
+    "descricao": "Verificação e validação",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md"
+  },
+  "DOC-ARQ": {
+    "tipo": "ARTEFATO",
+    "descricao": "Arquitetura",
+    "path": "entrega-parte-2/../docs/07-arquitetura-software/README.md"
+  },
+  "DOC-API": {
+    "tipo": "ARTEFATO",
+    "descricao": "API REST",
+    "path": "entrega-parte-2/../docs/09-fullstack-apis-integracoes/README.md"
+  },
+  "DOC-BD": {
+    "tipo": "ARTEFATO",
+    "descricao": "Banco de dados",
+    "path": "entrega-parte-2/../docs/08-banco-engenharia-dados/README.md"
+  },
+  "DOC-HIGH": {
+    "tipo": "ARTEFATO",
+    "descricao": "Regras de negócio e High Tech",
+    "path": "entrega-parte-2/tecnica/regras-de-negocio-e-high-tech.md"
+  },
+  "DOC-MATCH": {
+    "tipo": "ARTEFATO",
+    "descricao": "Matchmaking",
+    "path": "entrega-parte-2/../docs/14-gestao-produto-evolucao/README.md"
+  },
+  "DOC-DEMO": {
+    "tipo": "ARTEFATO",
+    "descricao": "Roteiro de defesa",
+    "path": "entrega-parte-2/avaliacao/README.md"
+  },
+  "DOC-SLIDES": {
+    "tipo": "ARTEFATO",
+    "descricao": "Slides",
+    "path": "entrega-parte-2/arquivos/Slides_Apresentacao.pdf"
+  },
+  "DOC-OPENAPI": {
+    "tipo": "ARTEFATO",
+    "descricao": "OpenAPI baseline",
+    "path": "entrega-parte-2/tecnica/openapi-baseline.yaml"
+  },
+  "EV-01": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Vitrine pública (oito conteúdos)",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-02": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Ranking com pontuação e setores",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-03": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Busca por RecrutaEasy retorna um cartão",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-04": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Busca sem resultados",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-05": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Filtro Demandas ativo",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-06": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Detalhe com título e status",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-07": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Fechamento e foco por teclado",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-08": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Perfil público",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-09": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Política de privacidade",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-10": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Demanda publicada",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-11": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Ranking por demanda",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-12": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Proposta enviada",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-13": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Proposta aceita",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-14": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Execução iniciada",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-15": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Entrega registrada",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-16": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Proposta concluída",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-17": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Avaliação persistida",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-18": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Vitrine do investidor",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-19": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Ranking do investidor",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-20": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Detalhe em leitura privada",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-21": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Menu móvel",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-22": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Filtro Demandas",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-23": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Opção Instalar",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-24": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Ícone StarUP",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-25": {
+    "tipo": "EVIDENCIA",
+    "descricao": "PWA online",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-26": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Modo avião",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-27": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Abertura offline",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-28": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Vitrine offline",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-29": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Avaliação salva",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-30": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Botão para ativar notificações",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-31": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Pedido de permissão Android",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-32": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Login recusado após exclusão da conta descartável",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-33": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Preferência de movimento reduzido e estilos computados",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-34": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Backend 257/257; Ruff e Black",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "recorte público"
+  },
+  "EV-35": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Frontend 45/45; zero falhas",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "recorte público"
+  },
+  "EV-36": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Integridade SHA-256, 45 arquivos validados",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "EV-37": {
+    "tipo": "EVIDENCIA",
+    "descricao": "Branch main sincronizada e limpa",
+    "path": "entrega-parte-2/qualidade/indice-de-evidencias.md",
+    "acesso": "índice público; captura integral acadêmica restrita"
+  },
+  "CT-01": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-02": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-03": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-04": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-05": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-06": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-07": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-08": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-09": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-10": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-AUTO-01": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-AUTO-02": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-PUB-01": {
+    "tipo": "TESTE_REFERENCIADO",
+    "path": "entrega-parte-2/qualidade/relatorio-de-execucao-dos-testes.md",
+    "descricao": "Registro do relatório; ambiente e data conforme relatório"
+  },
+  "CT-ML-01": {
+    "tipo": "TESTE_PLANEJADO",
+    "path": "entrega-parte-2/qualidade/plano-de-validacao-complementar.md",
+    "descricao": "Protocolo complementar; sem resultado novo"
+  },
+  "CT-PAY-01": {
+    "tipo": "TESTE_PLANEJADO",
+    "path": "entrega-parte-2/qualidade/plano-de-validacao-complementar.md",
+    "descricao": "Protocolo complementar; sem resultado novo"
+  },
+  "CT-PAY-02": {
+    "tipo": "TESTE_PLANEJADO",
+    "path": "entrega-parte-2/qualidade/plano-de-validacao-complementar.md",
+    "descricao": "Protocolo complementar; sem resultado novo"
+  },
+  "CT-PAY-03": {
+    "tipo": "TESTE_PLANEJADO",
+    "path": "entrega-parte-2/qualidade/plano-de-validacao-complementar.md",
+    "descricao": "Protocolo complementar; sem resultado novo"
+  },
+  "CT-MATCH-01": {
+    "tipo": "TESTE_PLANEJADO",
+    "path": "entrega-parte-2/qualidade/plano-de-validacao-complementar.md",
+    "descricao": "Protocolo complementar; sem resultado novo"
+  },
+  "CT-BETA-01": {
+    "tipo": "TESTE_PLANEJADO",
+    "path": "entrega-parte-2/qualidade/plano-de-validacao-complementar.md",
+    "descricao": "Protocolo complementar; sem resultado novo"
+  },
+  "CT-PUSH-01": {
+    "tipo": "TESTE_PLANEJADO",
+    "path": "entrega-parte-2/qualidade/plano-de-validacao-complementar.md",
+    "descricao": "Protocolo complementar; sem resultado novo"
+  },
+  "CT-RESTORE-01": {
+    "tipo": "TESTE_PLANEJADO",
+    "path": "entrega-parte-2/qualidade/plano-de-validacao-complementar.md",
+    "descricao": "Protocolo complementar; sem resultado novo"
+  },
+  "CT-CLOUD-01": {
+    "tipo": "TESTE_PLANEJADO",
+    "path": "entrega-parte-2/docs-as-code/casos-de-teste.md",
+    "descricao": "Aceitação complementar de deploy/dashboard; não executada"
+  },
+  "CT-DASH-01": {
+    "tipo": "TESTE_PLANEJADO",
+    "path": "entrega-parte-2/docs-as-code/casos-de-teste.md",
+    "descricao": "Aceitação complementar de deploy/dashboard; não executada"
+  },
+  "CT-RUB": {
+    "tipo": "PLANO",
+    "path": "entrega-parte-2/docs-as-code/casos-de-teste.md",
+    "descricao": "60 novos casos planejados"
+  },
+  "DOC-INSPECAO-MAIN": {
+    "tipo": "ARTEFATO",
+    "descricao": "Inspeção do código publicado",
+    "path": "entrega-parte-2/tecnica/inspecao-github.md"
+  },
+  "DOC-ML": {
+    "tipo": "ARTEFATO",
+    "descricao": "Algoritmo determinístico e evolução ML",
+    "path": "entrega-parte-2/tecnica/matchmaking-e-ml.md"
+  },
+  "DOC-ASSINATURAS": {
+    "tipo": "ARTEFATO",
+    "descricao": "Simulação de assinatura e plano de pagamentos",
+    "path": "entrega-parte-2/tecnica/assinaturas-e-pagamentos.md"
+  },
+  "DOC-API-MAIN": {
+    "tipo": "ARTEFATO",
+    "descricao": "OpenAPI publicado (cópia exata)",
+    "path": "entrega-parte-2/tecnica/openapi-publicado.yaml"
+  },
+  "DOC-MANUAL": {
+    "tipo": "ARTEFATO",
+    "descricao": "Manual de utilização por perfil",
+    "path": "docs/15-documentacao-academica/manual-usuario.md"
+  },
+  "DOC-VV-CONS": {
+    "tipo": "ARTEFATO",
+    "descricao": "Relatório consolidado de V&V",
+    "path": "entrega-parte-2/qualidade/relatorio-verificacao-validacao.md"
+  },
+  "DOC-ACEITE": {
+    "tipo": "ARTEFATO",
+    "descricao": "Termo de homologação a preencher",
+    "path": "entrega-parte-2/qualidade/termo-de-homologacao.md"
+  }
+}
